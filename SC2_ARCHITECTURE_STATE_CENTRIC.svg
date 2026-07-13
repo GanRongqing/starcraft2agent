@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1360" viewBox="0 0 1800 1360">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#284b63"/>
+    </marker>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill: #102a43; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #486581; }
+      .h { font: 700 22px Arial, sans-serif; fill: #102a43; }
+      .t { font: 700 18px Arial, sans-serif; fill: #102a43; }
+      .b { font: 14px Arial, sans-serif; fill: #334e68; }
+      .s { font: 12px Arial, sans-serif; fill: #627d98; }
+      .edge { stroke: #284b63; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .soft { stroke: #627d98; stroke-width: 2.5; fill: none; marker-end: url(#arrow); stroke-dasharray: 9 6; }
+      .frame { fill: #f8fbff; stroke: #bcccdc; stroke-width: 2; rx: 18; }
+      .env { fill: #e6fffa; stroke: #0f766e; stroke-width: 2; rx: 16; }
+      .adapter { fill: #dcfce7; stroke: #15803d; stroke-width: 2; rx: 16; }
+      .runner { fill: #e0f2fe; stroke: #0284c7; stroke-width: 2; rx: 16; }
+      .workspace { fill: #fef3c7; stroke: #d97706; stroke-width: 2; rx: 16; }
+      .controller { fill: #fee2e2; stroke: #dc2626; stroke-width: 2; rx: 16; }
+      .strategy { fill: #ede9fe; stroke: #7c3aed; stroke-width: 2; rx: 16; }
+      .hier { fill: #fae8ff; stroke: #c026d3; stroke-width: 2; rx: 16; }
+      .skills { fill: #dbeafe; stroke: #2563eb; stroke-width: 2; rx: 16; }
+      .transit { fill: #ecfccb; stroke: #65a30d; stroke-width: 2; rx: 16; }
+      .assets { fill: #e2e8f0; stroke: #64748b; stroke-width: 2; rx: 16; }
+      .note { fill: #fff7ed; stroke: #fb923c; stroke-width: 1.5; rx: 12; }
+    </style>
+  </defs>
+
+  <rect x="24" y="24" width="1752" height="1312" class="frame"/>
+
+  <text x="60" y="76" class="title">SC2 Agent Architecture After State Externalization</text>
+  <text x="60" y="106" class="subtitle">Current repository shape after integrating a state-centric workspace into the multi-turn runner</text>
+
+  <rect x="60" y="146" width="390" height="130" class="env"/>
+  <text x="84" y="178" class="h">1. Environment</text>
+  <text x="84" y="208" class="t">StarCraft II + BurnySC2</text>
+  <text x="84" y="232" class="b">Real world state authority.</text>
+  <text x="84" y="254" class="s">Units, resources, enemy state, score, map progress.</text>
+
+  <rect x="510" y="146" width="470" height="160" class="adapter"/>
+  <text x="534" y="178" class="h">2. Adapter Layer</text>
+  <text x="534" y="208" class="t">serve_burny_adapter.py</text>
+  <text x="534" y="232" class="b">Turns SC2 runtime into structured macro-agent APIs.</text>
+  <text x="534" y="256" class="b">Exports: /obs, /legal_actions, /status, /apply, /reset</text>
+  <text x="534" y="280" class="s">Also emits derived_signals, recent_events, env score, last_apply_result.</text>
+
+  <rect x="1040" y="146" width="340" height="160" class="skills"/>
+  <text x="1064" y="178" class="h">3. Skills / MCP Layer</text>
+  <text x="1064" y="208" class="t">sc2_skills.py + sc2_mcp_server.py</text>
+  <text x="1064" y="232" class="b">Thin wrappers for adapter, retrieval,</text>
+  <text x="1064" y="254" class="b">world-model simulation and scoring.</text>
+  <text x="1064" y="278" class="s">Useful as tools, not the main authority.</text>
+
+  <rect x="60" y="366" width="540" height="170" class="runner"/>
+  <text x="84" y="398" class="h">4. Runner / Orchestrator</text>
+  <text x="84" y="428" class="t">run_agent_multiturn_bailian.py</text>
+  <text x="84" y="452" class="b">Main decision loop:</text>
+  <text x="104" y="476" class="b">fetch obs/status -> refresh belief/directive -> choose action -> apply -> update state</text>
+  <text x="84" y="500" class="s">Still the control hub, but no longer the sole holder of long-horizon state.</text>
+
+  <rect x="660" y="366" width="560" height="220" class="workspace"/>
+  <text x="684" y="398" class="h">5. Persistent State Workspace</text>
+  <text x="684" y="428" class="t">sc2_state_workspace.py</text>
+  <text x="684" y="452" class="b">New long-horizon state layer inspired by InfiAgent.</text>
+  <text x="684" y="476" class="b">Writes:</text>
+  <text x="704" y="500" class="b">current_state.json / current_state.md</text>
+  <text x="704" y="522" class="b">state/steps/step_XXXX_pre.json</text>
+  <text x="704" y="544" class="b">state/steps/step_XXXX_post.json</text>
+  <text x="704" y="566" class="b">journals/action_history.jsonl / step_events.jsonl</text>
+  <text x="684" y="590" class="s">Runner now reads recent action window from the journal instead of relying only on in-memory history.</text>
+
+  <rect x="1280" y="366" width="460" height="170" class="assets"/>
+  <text x="1304" y="398" class="h">6. External Assets</text>
+  <text x="1304" y="428" class="t">Knowledge + Models</text>
+  <text x="1304" y="452" class="b">data/sc2_strategy_corpus.json</text>
+  <text x="1304" y="474" class="b">data/sc2_strategy_rag.sqlite3</text>
+  <text x="1304" y="496" class="b">optional reflection memory jsonl</text>
+  <text x="1304" y="518" class="s">Plus StarWM and policy LLM endpoints.</text>
+
+  <rect x="60" y="626" width="360" height="190" class="controller"/>
+  <text x="84" y="658" class="h">7. Controller Layer</text>
+  <text x="84" y="688" class="t">sc2_controller.py</text>
+  <text x="84" y="712" class="b">Hard gate and tactical stability:</text>
+  <text x="104" y="736" class="b">phase detection</text>
+  <text x="104" y="758" class="b">cooldown filtering</text>
+  <text x="104" y="780" class="b">attack_push tactical lock / FSM</text>
+
+  <rect x="470" y="626" width="360" height="190" class="strategy"/>
+  <text x="494" y="658" class="h">8. Strategy Layer</text>
+  <text x="494" y="688" class="t">sc2_strategy.py</text>
+  <text x="494" y="712" class="b">Parses obs into compact context,</text>
+  <text x="494" y="734" class="b">retrieves strategic docs, adds</text>
+  <text x="494" y="756" class="b">action-family bonuses, writes reflection lessons.</text>
+
+  <rect x="880" y="626" width="360" height="190" class="hier"/>
+  <text x="904" y="658" class="h">9. Hierarchy Layer</text>
+  <text x="904" y="688" class="t">sc2_hierarchy.py</text>
+  <text x="904" y="712" class="b">Maintains mid-horizon semantic state:</text>
+  <text x="924" y="736" class="b">opponent_belief</text>
+  <text x="924" y="758" class="b">strategy_directive</text>
+  <text x="904" y="780" class="s">Adds rerank bonus above strategy/world-model scores.</text>
+
+  <rect x="1290" y="626" width="360" height="190" class="transit"/>
+  <text x="1314" y="658" class="h">10. Transit Layer</text>
+  <text x="1314" y="688" class="t">sc2_transit.py</text>
+  <text x="1314" y="712" class="b">Optional march-state controller</text>
+  <text x="1314" y="734" class="b">for committed push experiments.</text>
+  <text x="1314" y="758" class="s">Still optional, not on the default critical path.</text>
+
+  <rect x="60" y="876" width="1680" height="380" class="note"/>
+  <text x="84" y="908" class="h">Operational Meaning Of The Change</text>
+  <text x="84" y="938" class="b">Before: long-horizon task state mostly lived inside Python memory structures such as history, strategy_history, opponent_history, and trace.</text>
+  <text x="84" y="964" class="b">After: environment truth still comes from the adapter, but agent-side long-horizon state is externalized into a task workspace that can be re-read, audited, and summarized independently of the prompt context.</text>
+  <text x="84" y="1002" class="t">Primary Loop</text>
+  <text x="84" y="1030" class="b">1. Adapter emits obs/status/legal actions.</text>
+  <text x="84" y="1054" class="b">2. Runner writes a pre-step snapshot into the workspace.</text>
+  <text x="84" y="1078" class="b">3. Controller filters legal actions.</text>
+  <text x="84" y="1102" class="b">4. Strategy layer retrieves docs and scores actions; hierarchy adds directive/belief rerank.</text>
+  <text x="84" y="1126" class="b">5. Runner applies the action, updates controller state, and writes a post-step snapshot plus action journal.</text>
+  <text x="84" y="1164" class="t">Net Result</text>
+  <text x="84" y="1192" class="b">The architecture remains hierarchical, but the multi-turn path is now state-centric rather than purely context-centric.</text>
+
+  <path d="M450 211 L510 211" class="edge"/>
+  <path d="M980 226 L1040 226" class="edge"/>
+  <path d="M780 306 L780 366" class="edge"/>
+  <path d="M600 451 L660 451" class="edge"/>
+  <path d="M1220 470 L1280 470" class="soft"/>
+  <path d="M1220 476 C1280 476, 1300 730, 1290 730" class="soft"/>
+  <path d="M600 730 L470 730" class="edge"/>
+  <path d="M830 730 L880 730" class="edge"/>
+  <path d="M1240 730 L1290 730" class="soft"/>
+  <path d="M1040 306 C1040 340, 940 340, 940 366" class="soft"/>
+  <path d="M940 586 C940 610, 1060 610, 1060 626" class="soft"/>
+  <path d="M780 586 C780 610, 650 610, 650 626" class="soft"/>
+</svg>

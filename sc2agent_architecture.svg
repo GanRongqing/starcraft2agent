@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1280" viewBox="0 0 1800 1280">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#355c7d"/>
+    </marker>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill: #1f2937; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #4b5563; }
+      .layer-title { font: 700 22px Arial, sans-serif; fill: #0f172a; }
+      .box-title { font: 700 18px Arial, sans-serif; fill: #0f172a; }
+      .box-body { font: 14px Arial, sans-serif; fill: #334155; }
+      .caption { font: 13px Arial, sans-serif; fill: #475569; }
+      .small { font: 12px Arial, sans-serif; fill: #64748b; }
+      .edge { stroke: #355c7d; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .edge-soft { stroke: #7c8aa5; stroke-width: 2.5; fill: none; marker-end: url(#arrow); stroke-dasharray: 8 6; }
+      .frame { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 2; rx: 18; }
+      .runner { fill: #e0f2fe; stroke: #0284c7; stroke-width: 2; rx: 16; }
+      .adapter { fill: #dcfce7; stroke: #16a34a; stroke-width: 2; rx: 16; }
+      .skills { fill: #fef3c7; stroke: #d97706; stroke-width: 2; rx: 16; }
+      .strategy { fill: #ede9fe; stroke: #7c3aed; stroke-width: 2; rx: 16; }
+      .controller { fill: #fee2e2; stroke: #dc2626; stroke-width: 2; rx: 16; }
+      .hierarchy { fill: #fae8ff; stroke: #c026d3; stroke-width: 2; rx: 16; }
+      .transit { fill: #ecfccb; stroke: #65a30d; stroke-width: 2; rx: 16; }
+      .data { fill: #e2e8f0; stroke: #64748b; stroke-width: 2; rx: 16; }
+      .note { fill: #fff7ed; stroke: #fb923c; stroke-width: 1.5; rx: 12; }
+    </style>
+  </defs>
+
+  <rect x="24" y="24" width="1752" height="1232" class="frame"/>
+
+  <text x="60" y="78" class="title">SC2 Agent Current Architecture</text>
+  <text x="60" y="108" class="subtitle">Workspace summary based on /root/sc2agent as of 2026-05-12</text>
+
+  <rect x="60" y="150" width="1680" height="118" class="runner"/>
+  <text x="84" y="182" class="layer-title">1. Runner / Orchestrator Layer</text>
+  <text x="84" y="212" class="box-title">run_agent_multiturn_bailian.py / run_local_strategy_eval.py</text>
+  <text x="84" y="236" class="box-body">Pull obs/status/legal actions, invoke controller gate, call ranking pipeline, dispatch action, write trace/history.</text>
+  <text x="84" y="257" class="small">Modes: baseline_local / naive_rag_local / enhanced_local / attack_package_local / skills / skills_strict / forced_objective_diagnostic</text>
+
+  <rect x="60" y="308" width="1680" height="190" class="data"/>
+  <text x="84" y="340" class="layer-title">2. Environment Adapter Layer</text>
+  <text x="84" y="370" class="box-title">serve_burny_adapter.py</text>
+  <text x="84" y="394" class="box-body">BurnySC2 bot + FastAPI bridge exposing:</text>
+  <text x="104" y="418" class="box-body">/obs | /legal_actions | /status | /apply | /reset</text>
+  <text x="84" y="442" class="box-body">Maintains shared state, macro-step pacing, legal macro actions, recent events, env score, derived signals.</text>
+  <text x="84" y="466" class="small">Derived signals include: under_attack_now, enemy_near_base, marine_count, army_ready_to_attack, marines_in_transit, army_reached_enemy_base.</text>
+
+  <rect x="120" y="528" width="330" height="210" class="skills"/>
+  <text x="144" y="560" class="layer-title">3. Skills / Tool Layer</text>
+  <text x="144" y="590" class="box-title">sc2_skills.py</text>
+  <text x="144" y="614" class="box-body">Wraps adapter APIs and StarWM calls.</text>
+  <text x="144" y="638" class="box-body">Functions:</text>
+  <text x="164" y="662" class="box-body">get_obs_runtime / get_legal_actions</text>
+  <text x="164" y="684" class="box-body">simulate_candidates / score_future_state</text>
+  <text x="164" y="706" class="box-body">get_strategy_retrieval / rerank_candidate_predictions</text>
+
+  <rect x="500" y="528" width="330" height="210" class="strategy"/>
+  <text x="524" y="560" class="layer-title">4. Strategy Layer</text>
+  <text x="524" y="590" class="box-title">sc2_strategy.py</text>
+  <text x="524" y="614" class="box-body">Parses structured obs into context.</text>
+  <text x="524" y="638" class="box-body">Local embedding + SQLite/JSON RAG.</text>
+  <text x="524" y="662" class="box-body">Action family normalization and</text>
+  <text x="524" y="684" class="box-body">strategy bonus reranking.</text>
+  <text x="524" y="706" class="small">Also appends reflection lessons into retrieval memory.</text>
+
+  <rect x="880" y="528" width="330" height="210" class="controller"/>
+  <text x="904" y="560" class="layer-title">5. Controller Layer</text>
+  <text x="904" y="590" class="box-title">sc2_controller.py</text>
+  <text x="904" y="614" class="box-body">Hard gate before selection:</text>
+  <text x="924" y="638" class="box-body">phase detection</text>
+  <text x="924" y="660" class="box-body">cooldowns</text>
+  <text x="924" y="682" class="box-body">attack_push tactical lock / FSM</text>
+  <text x="904" y="706" class="small">Decides which legal actions survive for downstream ranking.</text>
+
+  <rect x="1260" y="528" width="330" height="210" class="hierarchy"/>
+  <text x="1284" y="560" class="layer-title">6. Hierarchy Layer</text>
+  <text x="1284" y="590" class="box-title">sc2_hierarchy.py</text>
+  <text x="1284" y="614" class="box-body">Builds mid-horizon semantics:</text>
+  <text x="1304" y="638" class="box-body">opponent_belief</text>
+  <text x="1304" y="660" class="box-body">strategy_directive</text>
+  <text x="1284" y="682" class="box-body">Adds hierarchy bonus on top of</text>
+  <text x="1284" y="704" class="box-body">RAG/world-model candidate scores.</text>
+
+  <rect x="500" y="790" width="330" height="190" class="transit"/>
+  <text x="524" y="822" class="layer-title">7. Transit Layer</text>
+  <text x="524" y="852" class="box-title">sc2_transit.py</text>
+  <text x="524" y="876" class="box-body">Optional deterministic march controller.</text>
+  <text x="524" y="900" class="box-body">Stages: ASSEMBLE -&gt; MARCHING -&gt;</text>
+  <text x="524" y="922" class="box-body">AT_OBJECTIVE / REGROUP / RETREAT.</text>
+  <text x="524" y="946" class="small">Used mainly in forced transit / objective diagnostics.</text>
+
+  <rect x="880" y="790" width="710" height="190" class="note"/>
+  <text x="904" y="822" class="layer-title">8. Memory / External Models</text>
+  <text x="904" y="852" class="box-title">RAG DB + Reflection Memory + StarWM + Policy LLM</text>
+  <text x="904" y="876" class="box-body">RAG sources: data/sc2_strategy_rag.sqlite3, data/sc2_strategy_corpus.json, optional reflection jsonl.</text>
+  <text x="904" y="900" class="box-body">StarWM predicts short-horizon futures; policy model in multiturn runner proposes or reranks candidate actions.</text>
+  <text x="904" y="924" class="small">In current codebase, hierarchy + reflection are most fully wired into run_agent_multiturn_bailian.py.</text>
+
+  <rect x="120" y="1030" width="1470" height="158" class="frame"/>
+  <text x="144" y="1062" class="layer-title">Main Runtime Flow</text>
+  <text x="144" y="1090" class="box-body">1. Adapter emits observation text + legal actions + derived signals.</text>
+  <text x="144" y="1114" class="box-body">2. Runner extracts context and asks Controller to filter actions.</text>
+  <text x="144" y="1138" class="box-body">3. Strategy layer retrieves docs and adds strategy bonuses; optional StarWM scores futures.</text>
+  <text x="144" y="1162" class="box-body">4. Hierarchy layer adds directive/opponent-belief bonus; runner selects one macro action and sends it back to adapter.</text>
+
+  <path d="M900 268 L900 308" class="edge"/>
+  <path d="M286 498 L286 528" class="edge"/>
+  <path d="M665 498 L665 528" class="edge"/>
+  <path d="M1045 498 L1045 528" class="edge"/>
+  <path d="M1425 498 L1425 528" class="edge"/>
+
+  <path d="M450 633 L500 633" class="edge"/>
+  <path d="M830 633 L880 633" class="edge"/>
+  <path d="M1210 633 L1260 633" class="edge"/>
+
+  <path d="M665 738 L665 790" class="edge-soft"/>
+  <path d="M1045 738 L1045 790" class="edge-soft"/>
+  <path d="M1425 738 L1425 790" class="edge-soft"/>
+
+  <path d="M286 738 C286 875, 400 875, 500 875" class="edge-soft"/>
+  <path d="M1590 885 C1670 885, 1690 700, 1590 700" class="edge-soft"/>
+
+  <path d="M1425 738 C1425 980, 900 980, 900 1030" class="edge-soft"/>
+  <path d="M1045 980 L1045 1030" class="edge-soft"/>
+  <path d="M665 980 L665 1030" class="edge-soft"/>
+
+  <text x="952" y="288" class="caption">HTTP state + command loop</text>
+  <text x="312" y="520" class="caption">env wrappers</text>
+  <text x="706" y="520" class="caption">obs parsing + RAG</text>
+  <text x="1068" y="520" class="caption">hard gating</text>
+  <text x="1446" y="520" class="caption">mid-horizon rerank</text>
+  <text x="691" y="770" class="caption">optional transit FSM</text>
+  <text x="1074" y="770" class="caption">optional external memory/models</text>
+</svg>

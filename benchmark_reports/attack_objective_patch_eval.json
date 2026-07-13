@@ -1,0 +1,62 @@
+{
+  "modes": [
+    "attack_package_local"
+  ],
+  "episodes_per_mode": 2,
+  "max_steps": 120,
+  "controller_gate_enabled": true,
+  "runs": [
+    {
+      "mode": "attack_package_local",
+      "episodes": 2,
+      "win_rate": 0.0,
+      "attack_positive_rate": 1.0,
+      "finished_rate": 1.0,
+      "average_score": 6810.0,
+      "median_score": 6810.0,
+      "average_spent_minerals": 925.0,
+      "average_killed_value_units": 237.5,
+      "average_killed_value_structures": 0.0,
+      "average_structure_pressure_steps": 0.0,
+      "army_reached_enemy_base_rate": 0.0,
+      "average_repeated_action_rate_window3": 0.42708333333333337,
+      "average_attack_action_count": 1.0,
+      "results": [
+        {
+          "episode_id": 42,
+          "result": "Result.Defeat",
+          "win": false,
+          "ended": true,
+          "steps_executed": 18,
+          "last_game_time": "11:29",
+          "score": 7875,
+          "spent_minerals": 1000.0,
+          "killed_value_units": 300.0,
+          "killed_value_structures": 0.0,
+          "army_reached_enemy_base": false,
+          "first_enemy_base_contact_step": null,
+          "structure_pressure_steps": 0,
+          "attack_action_count": 1,
+          "repeated_action_rate_window3": 0.4375
+        },
+        {
+          "episode_id": 43,
+          "result": "Result.Defeat",
+          "win": false,
+          "ended": true,
+          "steps_executed": 14,
+          "last_game_time": "08:33",
+          "score": 5745,
+          "spent_minerals": 850.0,
+          "killed_value_units": 175.0,
+          "killed_value_structures": 0.0,
+          "army_reached_enemy_base": false,
+          "first_enemy_base_contact_step": null,
+          "structure_pressure_steps": 0,
+          "attack_action_count": 1,
+          "repeated_action_rate_window3": 0.4166666666666667
+        }
+      ]
+    }
+  ]
+}

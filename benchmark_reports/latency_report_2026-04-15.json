@@ -1,0 +1,41 @@
+{
+  "adapter_get_endpoint_latency_ms": [
+    {
+      "endpoint": "obs",
+      "avg_ms": 4.500247386749834,
+      "p50_ms": 4.299516964238137,
+      "min_ms": 3.822408034466207,
+      "max_ms": 6.150764063932002
+    },
+    {
+      "endpoint": "status",
+      "avg_ms": 4.057328402996063,
+      "p50_ms": 4.121729987673461,
+      "min_ms": 3.5352979321032763,
+      "max_ms": 4.364075954072177
+    },
+    {
+      "endpoint": "legal_actions",
+      "avg_ms": 3.8913505850359797,
+      "p50_ms": 3.8538029766641557,
+      "min_ms": 3.6745480028912425,
+      "max_ms": 4.279498942196369
+    }
+  ],
+  "adapter_apply_note": {
+    "stateful": true,
+    "idle_window_avg_ms": 7.903026009444147,
+    "idle_window_p50_ms": 6.523547985125333,
+    "note": "apply moves the environment forward and burst testing causes 409 conflicts; these values are from an earlier idle-window sample on the live adapter."
+  },
+  "local_orchestrated_decision_latency_ms": {
+    "avg_ms": 18.87561328476295,
+    "p50_ms": 18.464664521161467,
+    "min_ms": 17.093564034439623,
+    "max_ms": 22.2453149035573
+  },
+  "cloud_policy_latency": {
+    "ok": false,
+    "reason": "no_runtime_api_key_found_in_env_or_common_shell_files"
+  }
+}

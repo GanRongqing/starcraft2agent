@@ -1,0 +1,160 @@
+{
+  "episodes_per_config": 3,
+  "max_steps": 60,
+  "runs": [
+    {
+      "name": "threshold_6",
+      "threshold_marines": 6,
+      "timing_override_step": 320,
+      "timing_override_min": 4,
+      "episodes": 3,
+      "win_rate": 0.0,
+      "attack_positive_rate": 0.0,
+      "average_attack_action_count": 0.0,
+      "results": [
+        {
+          "episode_id": 5,
+          "result": "Result.Defeat",
+          "win": false,
+          "attack_action_count": 0,
+          "attack_target_type_counts": {},
+          "attack_fsm_stage_counts": {
+            "build_army": 4,
+            "rally_forward": 1,
+            "sustain_wait": 3,
+            "sustain": 1,
+            "retreat_rebuild": 2
+          },
+          "score": 7175,
+          "killed_value_units": 125.0
+        },
+        {
+          "episode_id": 6,
+          "result": "Result.Defeat",
+          "win": false,
+          "attack_action_count": 0,
+          "attack_target_type_counts": {},
+          "attack_fsm_stage_counts": {
+            "build_army": 4,
+            "rally_forward": 1,
+            "retreat_rebuild": 3
+          },
+          "score": 5880,
+          "killed_value_units": 75.0
+        },
+        {
+          "episode_id": 7,
+          "result": "Result.Defeat",
+          "win": false,
+          "attack_action_count": 0,
+          "attack_target_type_counts": {},
+          "attack_fsm_stage_counts": {
+            "build_army": 5
+          },
+          "score": 5060,
+          "killed_value_units": 25.0
+        }
+      ]
+    },
+    {
+      "name": "threshold_8",
+      "threshold_marines": 8,
+      "timing_override_step": 340,
+      "timing_override_min": 5,
+      "episodes": 3,
+      "win_rate": 0.0,
+      "attack_positive_rate": 0.0,
+      "average_attack_action_count": 0.0,
+      "results": [
+        {
+          "episode_id": 8,
+          "result": "Result.Defeat",
+          "win": false,
+          "attack_action_count": 0,
+          "attack_target_type_counts": {},
+          "attack_fsm_stage_counts": {
+            "build_army": 5,
+            "rally_forward": 1,
+            "sustain_wait": 2,
+            "sustain": 1,
+            "retreat_rebuild": 2
+          },
+          "score": 6735,
+          "killed_value_units": 125.0
+        },
+        {
+          "episode_id": 9,
+          "result": "Result.Defeat",
+          "win": false,
+          "attack_action_count": 0,
+          "attack_target_type_counts": {},
+          "attack_fsm_stage_counts": {
+            "build_army": 6
+          },
+          "score": 5265,
+          "killed_value_units": 25.0
+        },
+        {
+          "episode_id": 10,
+          "result": "Result.Defeat",
+          "win": false,
+          "attack_action_count": 0,
+          "attack_target_type_counts": {},
+          "attack_fsm_stage_counts": {
+            "build_army": 7
+          },
+          "score": 6285,
+          "killed_value_units": 75.0
+        }
+      ]
+    },
+    {
+      "name": "threshold_10",
+      "threshold_marines": 10,
+      "timing_override_step": 360,
+      "timing_override_min": 6,
+      "episodes": 3,
+      "win_rate": 0.0,
+      "attack_positive_rate": 0.0,
+      "average_attack_action_count": 0.0,
+      "results": [
+        {
+          "episode_id": 11,
+          "result": "Result.Defeat",
+          "win": false,
+          "attack_action_count": 0,
+          "attack_target_type_counts": {},
+          "attack_fsm_stage_counts": {
+            "build_army": 7
+          },
+          "score": 5865,
+          "killed_value_units": 75.0
+        },
+        {
+          "episode_id": 12,
+          "result": "Result.Defeat",
+          "win": false,
+          "attack_action_count": 0,
+          "attack_target_type_counts": {},
+          "attack_fsm_stage_counts": {
+            "build_army": 7
+          },
+          "score": 5930,
+          "killed_value_units": 75.0
+        },
+        {
+          "episode_id": 13,
+          "result": "Result.Defeat",
+          "win": false,
+          "attack_action_count": 0,
+          "attack_target_type_counts": {},
+          "attack_fsm_stage_counts": {
+            "build_army": 7
+          },
+          "score": 5815,
+          "killed_value_units": 75.0
+        }
+      ]
+    }
+  ]
+}

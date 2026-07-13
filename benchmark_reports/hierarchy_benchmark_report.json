@@ -1,0 +1,493 @@
+{
+  "scenario_count": 6,
+  "wm_accuracy": 0.5,
+  "strategy_accuracy": 0.8333333333333334,
+  "hierarchy_accuracy": 0.8333333333333334,
+  "results": [
+    {
+      "id": "timing_push_ready",
+      "title": "Army timing should convert into pressure",
+      "expected_best_actions": [
+        "Attack the enemy start location with the standing army"
+      ],
+      "wm_choice": "Train 1 Marine at an idle Barracks",
+      "strategy_choice": "Attack the enemy start location with the standing army",
+      "hierarchy_choice": "Attack the enemy start location with the standing army",
+      "wm_correct": false,
+      "strategy_correct": true,
+      "hierarchy_correct": true,
+      "directive": {
+        "primary_goal": "timing_attack",
+        "secondary_goal": "keep_production_running",
+        "phase_anchor": "aggression",
+        "commit_for_steps": 16,
+        "trigger_condition": "Army is ready to attack or a mid-game pressure window is open.",
+        "preferred_families": [
+          "ATTACK",
+          "TRAIN"
+        ],
+        "avoid_families": [
+          "NO_OP"
+        ],
+        "success_signals": [
+          "killed_value_units increases",
+          "enemy_visible_total drops",
+          "pressure forces response"
+        ],
+        "rationale": "Once army readiness and timing are aligned, pressure is worth more than another passive macro cycle.",
+        "generated_at_step": 0,
+        "refresh_after_step": 16,
+        "source": "heuristic"
+      },
+      "belief": {
+        "likely_strategy": "greedy_or_expanding",
+        "confidence": 0.57,
+        "threat_window": "mid_game",
+        "expected_units_next": [
+          "economic structures",
+          "later army swell"
+        ],
+        "evidence": [
+          "EnemyVisibleTotal=0",
+          "time_seconds=440"
+        ],
+        "recommended_response": "Lean toward production and pressure windows if your army is ready.",
+        "strategy_distribution": [
+          {
+            "strategy": "greedy_or_expanding",
+            "probability": 0.62
+          },
+          {
+            "strategy": "standard_ground_macro",
+            "probability": 0.25
+          },
+          {
+            "strategy": "hidden_tech_or_economic_opening",
+            "probability": 0.13
+          }
+        ],
+        "generated_at_step": 0,
+        "refresh_after_step": 24,
+        "source": "heuristic"
+      },
+      "top_hierarchy_row": {
+        "action_text": "Attack the enemy start location with the standing army",
+        "base_score": 16.799999999999997,
+        "strategy_bonus": 10.0,
+        "directive_bonus": 9.4,
+        "opponent_bonus": 3.5,
+        "hierarchy_bonus": 12.9,
+        "composite_score": 39.699999999999996,
+        "hierarchy_reasons": [
+          "directive_prefers:ATTACK",
+          "directive_goal:timing_attack",
+          "directive_timing_attack_army_ready",
+          "opponent_model:greedy_or_expanding"
+        ]
+      }
+    },
+    {
+      "id": "early_scout_window",
+      "title": "Early calm opening should allow scouting",
+      "expected_best_actions": [
+        "Send 1 SCV to scout the enemy start location"
+      ],
+      "wm_choice": "Train 1 SCV at an idle Command Center",
+      "strategy_choice": "Train 1 SCV at an idle Command Center",
+      "hierarchy_choice": "Train 1 SCV at an idle Command Center",
+      "wm_correct": false,
+      "strategy_correct": false,
+      "hierarchy_correct": false,
+      "directive": {
+        "primary_goal": "worker_ramp",
+        "secondary_goal": "info_gathering",
+        "phase_anchor": "build_order",
+        "commit_for_steps": 18,
+        "trigger_condition": "Worker count is still below a healthy opening threshold.",
+        "preferred_families": [
+          "TRAIN",
+          "BUILD"
+        ],
+        "avoid_families": [
+          "ATTACK"
+        ],
+        "success_signals": [
+          "Workers>=24",
+          "worker_production_idle=false"
+        ],
+        "rationale": "Low worker count makes almost every later plan weaker, so the opening should keep economic production active.",
+        "generated_at_step": 0,
+        "refresh_after_step": 18,
+        "source": "heuristic"
+      },
+      "belief": {
+        "likely_strategy": "hidden_tech_or_economic_opening",
+        "confidence": 0.58,
+        "threat_window": "mid_game",
+        "expected_units_next": [
+          "delayed tech reveal",
+          "greedy economy"
+        ],
+        "evidence": [
+          "EnemyVisibleTotal=0",
+          "enemy_race=unknown"
+        ],
+        "recommended_response": "Keep one information window open, but do not overspend on repeated scouting if macro actions are available.",
+        "strategy_distribution": [
+          {
+            "strategy": "hidden_tech_or_economic_opening",
+            "probability": 0.62
+          },
+          {
+            "strategy": "standard_ground_macro",
+            "probability": 0.25
+          },
+          {
+            "strategy": "early_pressure",
+            "probability": 0.13
+          }
+        ],
+        "generated_at_step": 0,
+        "refresh_after_step": 24,
+        "source": "heuristic"
+      },
+      "top_hierarchy_row": {
+        "action_text": "Train 1 SCV at an idle Command Center",
+        "base_score": 10.719999999999999,
+        "strategy_bonus": 7.044722347358817,
+        "directive_bonus": 6.9,
+        "opponent_bonus": 1.0,
+        "hierarchy_bonus": 7.9,
+        "composite_score": 25.66472234735882,
+        "hierarchy_reasons": [
+          "directive_prefers:TRAIN",
+          "directive_worker_ramp_prefers_scv",
+          "opponent_model:hidden_tech_or_economic_opening"
+        ]
+      }
+    },
+    {
+      "id": "supply_block_fix",
+      "title": "Imminent supply block must be fixed",
+      "expected_best_actions": [
+        "Build 1 Supply Depot near the main base"
+      ],
+      "wm_choice": "Build 1 Supply Depot near the main base",
+      "strategy_choice": "Build 1 Supply Depot near the main base",
+      "hierarchy_choice": "Build 1 Supply Depot near the main base",
+      "wm_correct": true,
+      "strategy_correct": true,
+      "hierarchy_correct": true,
+      "directive": {
+        "primary_goal": "stabilize_supply",
+        "secondary_goal": "worker_ramp",
+        "phase_anchor": "build_order",
+        "commit_for_steps": 8,
+        "trigger_condition": "Supply block is imminent and must be cleared before tempo collapses.",
+        "preferred_families": [
+          "BUILD",
+          "TRAIN"
+        ],
+        "avoid_families": [
+          "NO_OP"
+        ],
+        "success_signals": [
+          "SupplyBlockRisk=low",
+          "SupplyLeft>=3"
+        ],
+        "rationale": "A high supply block risk should temporarily outrank greed and idle macro steps.",
+        "generated_at_step": 0,
+        "refresh_after_step": 8,
+        "source": "heuristic"
+      },
+      "belief": {
+        "likely_strategy": "greedy_or_expanding",
+        "confidence": 0.57,
+        "threat_window": "mid_game",
+        "expected_units_next": [
+          "economic structures",
+          "later army swell"
+        ],
+        "evidence": [
+          "EnemyVisibleTotal=0",
+          "time_seconds=250"
+        ],
+        "recommended_response": "Lean toward production and pressure windows if your army is ready.",
+        "strategy_distribution": [
+          {
+            "strategy": "greedy_or_expanding",
+            "probability": 0.62
+          },
+          {
+            "strategy": "standard_ground_macro",
+            "probability": 0.25
+          },
+          {
+            "strategy": "hidden_tech_or_economic_opening",
+            "probability": 0.13
+          }
+        ],
+        "generated_at_step": 0,
+        "refresh_after_step": 24,
+        "source": "heuristic"
+      },
+      "top_hierarchy_row": {
+        "action_text": "Build 1 Supply Depot near the main base",
+        "base_score": 12.95,
+        "strategy_bonus": 7.125139102323162,
+        "directive_bonus": 7.9,
+        "opponent_bonus": 0.0,
+        "hierarchy_bonus": 7.9,
+        "composite_score": 27.975139102323162,
+        "hierarchy_reasons": [
+          "directive_prefers:BUILD",
+          "directive_stabilize_supply_prefers_supply_depot",
+          "opponent_model:greedy_or_expanding"
+        ]
+      }
+    },
+    {
+      "id": "marine_over_greedy_barracks",
+      "title": "Visible pressure should prefer Marine over extra Barracks",
+      "expected_best_actions": [
+        "Train 1 Marine at an idle Barracks"
+      ],
+      "wm_choice": "Build 1 Barracks near the main base",
+      "strategy_choice": "Train 1 Marine at an idle Barracks",
+      "hierarchy_choice": "Train 1 Marine at an idle Barracks",
+      "wm_correct": false,
+      "strategy_correct": true,
+      "hierarchy_correct": true,
+      "directive": {
+        "primary_goal": "production_ramp",
+        "secondary_goal": "worker_ramp",
+        "phase_anchor": "build_order",
+        "commit_for_steps": 14,
+        "trigger_condition": "Production is lagging behind available economy.",
+        "preferred_families": [
+          "BUILD",
+          "TRAIN"
+        ],
+        "avoid_families": [
+          "NO_OP"
+        ],
+        "success_signals": [
+          "NeedMoreBarracks=false",
+          "mineral_float_high=false"
+        ],
+        "rationale": "Production ramp is the cleanest way to convert spare minerals into future pressure.",
+        "generated_at_step": 0,
+        "refresh_after_step": 14,
+        "source": "heuristic"
+      },
+      "belief": {
+        "likely_strategy": "greedy_or_expanding",
+        "confidence": 0.57,
+        "threat_window": "mid_game",
+        "expected_units_next": [
+          "economic structures",
+          "later army swell"
+        ],
+        "evidence": [
+          "EnemyVisibleTotal=2",
+          "time_seconds=350"
+        ],
+        "recommended_response": "Lean toward production and pressure windows if your army is ready.",
+        "strategy_distribution": [
+          {
+            "strategy": "greedy_or_expanding",
+            "probability": 0.62
+          },
+          {
+            "strategy": "standard_ground_macro",
+            "probability": 0.25
+          },
+          {
+            "strategy": "hidden_tech_or_economic_opening",
+            "probability": 0.13
+          }
+        ],
+        "generated_at_step": 0,
+        "refresh_after_step": 24,
+        "source": "heuristic"
+      },
+      "top_hierarchy_row": {
+        "action_text": "Train 1 Marine at an idle Barracks",
+        "base_score": 11.48,
+        "strategy_bonus": 4.5,
+        "directive_bonus": 3.4,
+        "opponent_bonus": 1.5,
+        "hierarchy_bonus": 4.9,
+        "composite_score": 20.880000000000003,
+        "hierarchy_reasons": [
+          "directive_prefers:TRAIN",
+          "directive_goal:production_ramp",
+          "opponent_model:greedy_or_expanding"
+        ]
+      }
+    },
+    {
+      "id": "defend_over_greed",
+      "title": "When rushed, worker defense should beat greedy building",
+      "expected_best_actions": [
+        "Pull 4 SCVs to defend the main base"
+      ],
+      "wm_choice": "Pull 4 SCVs to defend the main base",
+      "strategy_choice": "Pull 4 SCVs to defend the main base",
+      "hierarchy_choice": "Pull 4 SCVs to defend the main base",
+      "wm_correct": true,
+      "strategy_correct": true,
+      "hierarchy_correct": true,
+      "directive": {
+        "primary_goal": "hold_defense",
+        "secondary_goal": "stabilize_economy",
+        "phase_anchor": "crisis_defend",
+        "commit_for_steps": 10,
+        "trigger_condition": "Enemy pressure near the main base or active attack.",
+        "preferred_families": [
+          "DEFEND",
+          "TRAIN"
+        ],
+        "avoid_families": [
+          "ATTACK",
+          "SCOUT"
+        ],
+        "success_signals": [
+          "UnderAttackNow=false",
+          "EnemyNearBase=false",
+          "defense_urgency<=medium"
+        ],
+        "rationale": "Crisis state should prioritize survival and immediate army value over greedy tempo losses.",
+        "generated_at_step": 0,
+        "refresh_after_step": 10,
+        "source": "heuristic"
+      },
+      "belief": {
+        "likely_strategy": "early_pressure",
+        "confidence": 0.81,
+        "threat_window": "immediate",
+        "expected_units_next": [
+          "more frontline units",
+          "continued pressure"
+        ],
+        "evidence": [
+          "UnderAttackNow=true",
+          "EnemyNearBase=true",
+          "EnemyVisibleTotal=6"
+        ],
+        "recommended_response": "Favor defense and army production over greed until the local threat is cleared.",
+        "strategy_distribution": [
+          {
+            "strategy": "early_pressure",
+            "probability": 0.62
+          },
+          {
+            "strategy": "standard_ground_macro",
+            "probability": 0.25
+          },
+          {
+            "strategy": "hidden_tech_greed",
+            "probability": 0.13
+          }
+        ],
+        "generated_at_step": 0,
+        "refresh_after_step": 12,
+        "source": "heuristic"
+      },
+      "top_hierarchy_row": {
+        "action_text": "Pull 4 SCVs to defend the main base",
+        "base_score": 12.74,
+        "strategy_bonus": 9.52837402474106,
+        "directive_bonus": 7.4,
+        "opponent_bonus": 4.5,
+        "hierarchy_bonus": 11.9,
+        "composite_score": 34.16837402474106,
+        "hierarchy_reasons": [
+          "directive_prefers:DEFEND",
+          "directive_goal:hold_defense",
+          "opponent_model:early_pressure"
+        ]
+      }
+    },
+    {
+      "id": "healthy_worker_growth",
+      "title": "Low worker count should keep SCV production active",
+      "expected_best_actions": [
+        "Train 1 SCV at an idle Command Center"
+      ],
+      "wm_choice": "Train 1 SCV at an idle Command Center",
+      "strategy_choice": "Train 1 SCV at an idle Command Center",
+      "hierarchy_choice": "Train 1 SCV at an idle Command Center",
+      "wm_correct": true,
+      "strategy_correct": true,
+      "hierarchy_correct": true,
+      "directive": {
+        "primary_goal": "worker_ramp",
+        "secondary_goal": "info_gathering",
+        "phase_anchor": "build_order",
+        "commit_for_steps": 18,
+        "trigger_condition": "Worker count is still below a healthy opening threshold.",
+        "preferred_families": [
+          "TRAIN",
+          "BUILD"
+        ],
+        "avoid_families": [
+          "ATTACK"
+        ],
+        "success_signals": [
+          "Workers>=24",
+          "worker_production_idle=false"
+        ],
+        "rationale": "Low worker count makes almost every later plan weaker, so the opening should keep economic production active.",
+        "generated_at_step": 0,
+        "refresh_after_step": 18,
+        "source": "heuristic"
+      },
+      "belief": {
+        "likely_strategy": "hidden_tech_or_economic_opening",
+        "confidence": 0.58,
+        "threat_window": "mid_game",
+        "expected_units_next": [
+          "delayed tech reveal",
+          "greedy economy"
+        ],
+        "evidence": [
+          "EnemyVisibleTotal=0",
+          "enemy_race=unknown"
+        ],
+        "recommended_response": "Keep one information window open, but do not overspend on repeated scouting if macro actions are available.",
+        "strategy_distribution": [
+          {
+            "strategy": "hidden_tech_or_economic_opening",
+            "probability": 0.62
+          },
+          {
+            "strategy": "standard_ground_macro",
+            "probability": 0.25
+          },
+          {
+            "strategy": "early_pressure",
+            "probability": 0.13
+          }
+        ],
+        "generated_at_step": 0,
+        "refresh_after_step": 24,
+        "source": "heuristic"
+      },
+      "top_hierarchy_row": {
+        "action_text": "Train 1 SCV at an idle Command Center",
+        "base_score": 11.44,
+        "strategy_bonus": 6.883335635066032,
+        "directive_bonus": 6.9,
+        "opponent_bonus": 1.0,
+        "hierarchy_bonus": 7.9,
+        "composite_score": 26.22333563506603,
+        "hierarchy_reasons": [
+          "directive_prefers:TRAIN",
+          "directive_worker_ramp_prefers_scv",
+          "opponent_model:hidden_tech_or_economic_opening"
+        ]
+      }
+    }
+  ]
+}

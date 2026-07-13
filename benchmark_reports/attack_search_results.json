@@ -1,0 +1,70 @@
+[
+  {
+    "name": "t3_o180_m2",
+    "attack_threshold_marines": 3,
+    "attack_timing_override_step": 180,
+    "attack_timing_override_min": 2,
+    "use_controller_gate": true,
+    "result": "Result.Defeat",
+    "win": false,
+    "score": 4175,
+    "spent_minerals": 650.0,
+    "killed_value_units": 75.0,
+    "attack_action_count": 1,
+    "selected_agent_counts": {
+      "build_agent": 3,
+      "attack_agent": 4
+    }
+  },
+  {
+    "name": "t3_o210_m2",
+    "attack_threshold_marines": 3,
+    "attack_timing_override_step": 210,
+    "attack_timing_override_min": 2,
+    "use_controller_gate": true,
+    "result": "Result.Defeat",
+    "win": false,
+    "score": 5705,
+    "spent_minerals": 700.0,
+    "killed_value_units": 75.0,
+    "attack_action_count": 1,
+    "selected_agent_counts": {
+      "build_agent": 3,
+      "attack_agent": 7
+    }
+  },
+  {
+    "name": "t4_o200_m3",
+    "attack_threshold_marines": 4,
+    "attack_timing_override_step": 200,
+    "attack_timing_override_min": 3,
+    "use_controller_gate": true,
+    "result": "Result.Defeat",
+    "win": false,
+    "score": 7915,
+    "spent_minerals": 950.0,
+    "killed_value_units": 300.0,
+    "attack_action_count": 1,
+    "selected_agent_counts": {
+      "build_agent": 3,
+      "attack_agent": 11
+    }
+  },
+  {
+    "name": "t4_o240_m3_nogate",
+    "attack_threshold_marines": 4,
+    "attack_timing_override_step": 240,
+    "attack_timing_override_min": 3,
+    "use_controller_gate": false,
+    "result": "Result.Defeat",
+    "win": false,
+    "score": 5815,
+    "spent_minerals": 600.0,
+    "killed_value_units": 25.0,
+    "attack_action_count": 5,
+    "selected_agent_counts": {
+      "build_agent": 3,
+      "attack_agent": 7
+    }
+  }
+]

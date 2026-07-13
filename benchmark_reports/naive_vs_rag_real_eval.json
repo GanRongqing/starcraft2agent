@@ -1,0 +1,83 @@
+{
+  "modes": [
+    "naive_local",
+    "naive_rag_local"
+  ],
+  "episodes_per_mode": 2,
+  "max_steps": 60,
+  "controller_gate_enabled": true,
+  "runs": [
+    {
+      "mode": "naive_local",
+      "episodes": 2,
+      "win_rate": 0.0,
+      "finished_rate": 1.0,
+      "average_score": 6337.5,
+      "median_score": 6337.5,
+      "average_spent_minerals": 550.0,
+      "average_killed_value_units": 0.0,
+      "results": [
+        {
+          "episode_id": 6,
+          "result": "Result.Defeat",
+          "win": false,
+          "ended": true,
+          "steps_executed": 11,
+          "last_game_time": "06:59",
+          "score": 5915,
+          "spent_minerals": 500.0,
+          "killed_value_units": 0.0,
+          "repeated_action_rate_window3": 0.5555555555555556
+        },
+        {
+          "episode_id": 7,
+          "result": "Result.Defeat",
+          "win": false,
+          "ended": true,
+          "steps_executed": 12,
+          "last_game_time": "07:43",
+          "score": 6760,
+          "spent_minerals": 600.0,
+          "killed_value_units": 0.0,
+          "repeated_action_rate_window3": 0.7
+        }
+      ]
+    },
+    {
+      "mode": "naive_rag_local",
+      "episodes": 2,
+      "win_rate": 0.0,
+      "finished_rate": 1.0,
+      "average_score": 7390.0,
+      "median_score": 7390.0,
+      "average_spent_minerals": 725.0,
+      "average_killed_value_units": 0.0,
+      "results": [
+        {
+          "episode_id": 8,
+          "result": "Result.Defeat",
+          "win": false,
+          "ended": true,
+          "steps_executed": 18,
+          "last_game_time": "11:08",
+          "score": 7780,
+          "spent_minerals": 850.0,
+          "killed_value_units": 0.0,
+          "repeated_action_rate_window3": 0.5625
+        },
+        {
+          "episode_id": 9,
+          "result": "Result.Defeat",
+          "win": false,
+          "ended": true,
+          "steps_executed": 13,
+          "last_game_time": "07:59",
+          "score": 7000,
+          "spent_minerals": 600.0,
+          "killed_value_units": 0.0,
+          "repeated_action_rate_window3": 0.6363636363636364
+        }
+      ]
+    }
+  ]
+}

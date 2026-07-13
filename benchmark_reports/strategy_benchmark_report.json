@@ -1,0 +1,343 @@
+{
+  "scenario_count": 6,
+  "baseline_accuracy": 0.5,
+  "enhanced_accuracy": 0.8333333333333334,
+  "baseline_build_rate": 0.3333333333333333,
+  "enhanced_build_rate": 0.16666666666666666,
+  "average_retrieval_latency_ms": 3.3665166702121496,
+  "results": [
+    {
+      "id": "timing_push_ready",
+      "title": "Army timing should convert into pressure",
+      "baseline_choice": "Train 1 Marine at an idle Barracks",
+      "enhanced_choice": "Attack the enemy start location with the standing army",
+      "baseline_base_score": 22.220000000000002,
+      "enhanced_composite_score": 26.799999999999997,
+      "expected_best_actions": [
+        "Attack the enemy start location with the standing army"
+      ],
+      "baseline_correct": false,
+      "enhanced_correct": true,
+      "baseline_family": "TRAIN",
+      "enhanced_family": "ATTACK",
+      "retrieved_titles": [
+        "Defend Before Greed",
+        "Prefer Immediate Marines Over Extra Barracks Under Pressure",
+        "Build Supply Only When It Matters"
+      ],
+      "retrieval_latency_ms": 4.177455906756222,
+      "top_enhanced_rows": [
+        {
+          "action_text": "Attack the enemy start location with the standing army",
+          "base_score": 16.799999999999997,
+          "strategy_bonus": 10.0,
+          "composite_score": 26.799999999999997,
+          "strategy_reasons": [
+            "army_ready_to_attack"
+          ]
+        },
+        {
+          "action_text": "Train 1 Marine at an idle Barracks",
+          "base_score": 22.220000000000002,
+          "strategy_bonus": 2.5,
+          "composite_score": 24.720000000000002,
+          "strategy_reasons": [
+            "keep_marine_production_active",
+            "convert_production_into_pressure"
+          ]
+        },
+        {
+          "action_text": "Build 1 Barracks near the main base",
+          "base_score": 21.769999999999996,
+          "strategy_bonus": 0.1126251622736067,
+          "composite_score": 21.8826251622736,
+          "strategy_reasons": [
+            "need_more_barracks",
+            "penalize_third_consecutive_build",
+            "rag_boost:respect_supply_timing",
+            "rag_penalty:respect_supply_timing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "early_scout_window",
+      "title": "Early calm opening should allow scouting",
+      "baseline_choice": "Train 1 SCV at an idle Command Center",
+      "enhanced_choice": "Train 1 SCV at an idle Command Center",
+      "baseline_base_score": 10.719999999999999,
+      "enhanced_composite_score": 17.764722347358816,
+      "expected_best_actions": [
+        "Send 1 SCV to scout the enemy start location"
+      ],
+      "baseline_correct": false,
+      "enhanced_correct": false,
+      "baseline_family": "TRAIN",
+      "enhanced_family": "TRAIN",
+      "retrieved_titles": [
+        "Scout Early, Not During Crisis",
+        "Keep Worker Count Healthy",
+        "Build Supply Only When It Matters"
+      ],
+      "retrieval_latency_ms": 2.476123976521194,
+      "top_enhanced_rows": [
+        {
+          "action_text": "Train 1 SCV at an idle Command Center",
+          "base_score": 10.719999999999999,
+          "strategy_bonus": 7.044722347358817,
+          "composite_score": 17.764722347358816,
+          "strategy_reasons": [
+            "grow_worker_count_early",
+            "idle_command_center_should_produce",
+            "rag_boost:workers_until_healthy"
+          ]
+        },
+        {
+          "action_text": "Send 1 SCV to scout the enemy start location",
+          "base_score": 9.69,
+          "strategy_bonus": 6.661731965839863,
+          "composite_score": 16.35173196583986,
+          "strategy_reasons": [
+            "early_scout_has_information_value",
+            "rag_boost:scout_early_not_late"
+          ]
+        },
+        {
+          "action_text": "Build 1 Barracks near the main base",
+          "base_score": 10.61,
+          "strategy_bonus": 3.5859847161806306,
+          "composite_score": 14.19598471618063,
+          "strategy_reasons": [
+            "need_more_barracks",
+            "rag_boost:respect_supply_timing",
+            "rag_penalty:respect_supply_timing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supply_block_fix",
+      "title": "Imminent supply block must be fixed",
+      "baseline_choice": "Build 1 Supply Depot near the main base",
+      "enhanced_choice": "Build 1 Supply Depot near the main base",
+      "baseline_base_score": 12.95,
+      "enhanced_composite_score": 20.075139102323163,
+      "expected_best_actions": [
+        "Build 1 Supply Depot near the main base"
+      ],
+      "baseline_correct": true,
+      "enhanced_correct": true,
+      "baseline_family": "BUILD",
+      "enhanced_family": "BUILD",
+      "retrieved_titles": [
+        "Build Supply Only When It Matters",
+        "Keep Worker Count Healthy",
+        "Defend Before Greed"
+      ],
+      "retrieval_latency_ms": 3.572695073671639,
+      "top_enhanced_rows": [
+        {
+          "action_text": "Build 1 Supply Depot near the main base",
+          "base_score": 12.95,
+          "strategy_bonus": 7.125139102323162,
+          "composite_score": 20.075139102323163,
+          "strategy_reasons": [
+            "high_supply_block_risk",
+            "rag_boost:respect_supply_timing",
+            "rag_penalty:respect_supply_timing"
+          ]
+        },
+        {
+          "action_text": "Build 1 Barracks near the main base",
+          "base_score": -3.05,
+          "strategy_bonus": 3.6251391023231623,
+          "composite_score": 0.5751391023231625,
+          "strategy_reasons": [
+            "need_more_barracks",
+            "rag_boost:respect_supply_timing",
+            "rag_penalty:respect_supply_timing"
+          ]
+        },
+        {
+          "action_text": "Train 1 SCV at an idle Command Center",
+          "base_score": -8.940000000000001,
+          "strategy_bonus": 7.012251061260447,
+          "composite_score": -1.9277489387395539,
+          "strategy_reasons": [
+            "grow_worker_count_early",
+            "idle_command_center_should_produce",
+            "rag_boost:workers_until_healthy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marine_over_greedy_barracks",
+      "title": "Visible pressure should prefer Marine over extra Barracks",
+      "baseline_choice": "Build 1 Barracks near the main base",
+      "enhanced_choice": "Train 1 Marine at an idle Barracks",
+      "baseline_base_score": 11.48,
+      "enhanced_composite_score": 15.98,
+      "expected_best_actions": [
+        "Train 1 Marine at an idle Barracks"
+      ],
+      "baseline_correct": false,
+      "enhanced_correct": true,
+      "baseline_family": "BUILD",
+      "enhanced_family": "TRAIN",
+      "retrieved_titles": [
+        "Build Supply Only When It Matters",
+        "Scout Early, Not During Crisis",
+        "Convert Army Lead Into Map Pressure"
+      ],
+      "retrieval_latency_ms": 2.309022005647421,
+      "top_enhanced_rows": [
+        {
+          "action_text": "Train 1 Marine at an idle Barracks",
+          "base_score": 11.48,
+          "strategy_bonus": 4.5,
+          "composite_score": 15.98,
+          "strategy_reasons": [
+            "prefer_army_when_enemy_visible"
+          ]
+        },
+        {
+          "action_text": "Build 1 Barracks near the main base",
+          "base_score": 11.48,
+          "strategy_bonus": 1.6496677518287,
+          "composite_score": 13.1296677518287,
+          "strategy_reasons": [
+            "need_more_barracks",
+            "prefer_immediate_army_over_new_production",
+            "rag_boost:respect_supply_timing",
+            "rag_penalty:respect_supply_timing"
+          ]
+        },
+        {
+          "action_text": "Send 1 SCV to scout the enemy start location",
+          "base_score": 11.36,
+          "strategy_bonus": -10.419659609774328,
+          "composite_score": 0.9403403902256713,
+          "strategy_reasons": [
+            "scout_less_valuable_when_enemy_already_seen",
+            "late_scout_has_lower_value",
+            "rag_penalty:scout_early_not_late"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defend_over_greed",
+      "title": "When rushed, worker defense should beat greedy building",
+      "baseline_choice": "Pull 4 SCVs to defend the main base",
+      "enhanced_choice": "Pull 4 SCVs to defend the main base",
+      "baseline_base_score": 12.74,
+      "enhanced_composite_score": 22.26837402474106,
+      "expected_best_actions": [
+        "Pull 4 SCVs to defend the main base"
+      ],
+      "baseline_correct": true,
+      "enhanced_correct": true,
+      "baseline_family": "DEFEND",
+      "enhanced_family": "DEFEND",
+      "retrieved_titles": [
+        "Defend Before Greed",
+        "Prefer Immediate Marines Over Extra Barracks Under Pressure",
+        "Convert Army Lead Into Map Pressure"
+      ],
+      "retrieval_latency_ms": 4.0553790749982,
+      "top_enhanced_rows": [
+        {
+          "action_text": "Pull 4 SCVs to defend the main base",
+          "base_score": 12.74,
+          "strategy_bonus": 9.52837402474106,
+          "composite_score": 22.26837402474106,
+          "strategy_reasons": [
+            "defense_is_urgent",
+            "rag_boost:defend_before_greed"
+          ]
+        },
+        {
+          "action_text": "Train 1 Marine at an idle Barracks",
+          "base_score": 9.41,
+          "strategy_bonus": 6.3886673565707675,
+          "composite_score": 15.798667356570768,
+          "strategy_reasons": [
+            "prefer_army_when_enemy_visible",
+            "rag_boost:defend_before_greed",
+            "rag_boost:marine_now_barracks_later"
+          ]
+        },
+        {
+          "action_text": "Build 1 Barracks near the main base",
+          "base_score": 10.96,
+          "strategy_bonus": -7.514322508669647,
+          "composite_score": 3.445677491330354,
+          "strategy_reasons": [
+            "need_more_barracks",
+            "avoid_greedy_build_while_under_pressure",
+            "prefer_immediate_army_over_new_production",
+            "penalize_third_consecutive_build",
+            "rag_penalty:defend_before_greed",
+            "rag_penalty:marine_now_barracks_later"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "healthy_worker_growth",
+      "title": "Low worker count should keep SCV production active",
+      "baseline_choice": "Train 1 SCV at an idle Command Center",
+      "enhanced_choice": "Train 1 SCV at an idle Command Center",
+      "baseline_base_score": 11.44,
+      "enhanced_composite_score": 18.32333563506603,
+      "expected_best_actions": [
+        "Train 1 SCV at an idle Command Center"
+      ],
+      "baseline_correct": true,
+      "enhanced_correct": true,
+      "baseline_family": "TRAIN",
+      "enhanced_family": "TRAIN",
+      "retrieved_titles": [
+        "Build Supply Only When It Matters",
+        "Scout Early, Not During Crisis",
+        "Keep Worker Count Healthy"
+      ],
+      "retrieval_latency_ms": 3.6084239836782217,
+      "top_enhanced_rows": [
+        {
+          "action_text": "Train 1 SCV at an idle Command Center",
+          "base_score": 11.44,
+          "strategy_bonus": 6.883335635066032,
+          "composite_score": 18.32333563506603,
+          "strategy_reasons": [
+            "grow_worker_count_early",
+            "idle_command_center_should_produce",
+            "rag_boost:workers_until_healthy"
+          ]
+        },
+        {
+          "action_text": "Build 1 Barracks near the main base",
+          "base_score": 11.33,
+          "strategy_bonus": -4.904272960381088,
+          "composite_score": 6.425727039618912,
+          "strategy_reasons": [
+            "avoid_extra_barracks_without_need",
+            "rag_boost:respect_supply_timing",
+            "rag_penalty:respect_supply_timing"
+          ]
+        },
+        {
+          "action_text": "Do nothing for one macro step",
+          "base_score": 5.71,
+          "strategy_bonus": -4.191667817533016,
+          "composite_score": 1.5183321824669838,
+          "strategy_reasons": [
+            "discourage_idle_macro_step",
+            "rag_penalty:workers_until_healthy"
+          ]
+        }
+      ]
+    }
+  ]
+}

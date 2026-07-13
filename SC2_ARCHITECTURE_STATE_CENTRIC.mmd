@@ -1,0 +1,28 @@
+flowchart TB
+    A[SC2 Environment<br/>StarCraft II + BurnySC2]
+    B[Adapter Layer<br/>serve_burny_adapter.py<br/>obs / legal_actions / status / apply / reset]
+    C[Runner / Orchestrator<br/>run_agent_multiturn_bailian.py]
+    D[Persistent State Workspace<br/>sc2_state_workspace.py<br/>current_state + step snapshots + journals]
+    E[Controller Layer<br/>sc2_controller.py<br/>phase gate + cooldown + attack_push FSM]
+    F[Strategy Layer<br/>sc2_strategy.py<br/>context parse + RAG + action rerank]
+    G[Hierarchy Layer<br/>sc2_hierarchy.py<br/>opponent_belief + strategy_directive]
+    H[Skills / Tool Layer<br/>sc2_skills.py + sc2_mcp_server.py]
+    I[Transit Layer (optional)<br/>sc2_transit.py]
+    J[External Assets<br/>strategy corpus + sqlite RAG DB + reflection memory + StarWM + policy LLM]
+
+    A --> B
+    B --> C
+    B --> H
+    C --> D
+    D --> C
+    C --> E
+    E --> F
+    F --> G
+    E -. optional .-> I
+    F -. retrieval/scoring .-> J
+    G -. rerank / guidance .-> J
+    G --> C
+    I --> C
+
+    K[Decision loop<br/>obs/status -> workspace snapshot -> controller gate -> strategy/world-model score -> hierarchy rerank -> apply]
+    C --> K

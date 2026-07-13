@@ -1,0 +1,2 @@
+policy,obs_profile,prompt_profile,skills_profile,bucket_correct_rate,good_action_match_rate,legal_hit_rate,noop_misuse_rate,threat_recognition_rate,n
+mock:conservative_macro,runtime,current,raw_legal_text,0.000,0.000,1.000,0.000,0.000,3.000

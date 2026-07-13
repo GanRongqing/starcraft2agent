@@ -1,0 +1,64 @@
+{
+  "modes": [
+    "attack_package_local"
+  ],
+  "episodes_per_mode": 3,
+  "max_steps": 60,
+  "controller_gate_enabled": true,
+  "runs": [
+    {
+      "mode": "attack_package_local",
+      "episodes": 3,
+      "win_rate": 0.0,
+      "attack_positive_rate": 0.0,
+      "finished_rate": 1.0,
+      "average_score": 4806.666666666667,
+      "median_score": 4695.0,
+      "average_spent_minerals": 650.0,
+      "average_killed_value_units": 33.333333333333336,
+      "average_repeated_action_rate_window3": 0.25925925925925924,
+      "average_attack_action_count": 0.0,
+      "results": [
+        {
+          "episode_id": 17,
+          "result": "Result.Defeat",
+          "win": false,
+          "ended": true,
+          "steps_executed": 11,
+          "last_game_time": "06:42",
+          "score": 4550,
+          "spent_minerals": 700.0,
+          "killed_value_units": 50.0,
+          "attack_action_count": 0,
+          "repeated_action_rate_window3": 0.2222222222222222
+        },
+        {
+          "episode_id": 18,
+          "result": "Result.Defeat",
+          "win": false,
+          "ended": true,
+          "steps_executed": 11,
+          "last_game_time": "07:11",
+          "score": 5175,
+          "spent_minerals": 650.0,
+          "killed_value_units": 0.0,
+          "attack_action_count": 0,
+          "repeated_action_rate_window3": 0.3333333333333333
+        },
+        {
+          "episode_id": 19,
+          "result": "Result.Defeat",
+          "win": false,
+          "ended": true,
+          "steps_executed": 11,
+          "last_game_time": "06:44",
+          "score": 4695,
+          "spent_minerals": 600.0,
+          "killed_value_units": 50.0,
+          "attack_action_count": 0,
+          "repeated_action_rate_window3": 0.2222222222222222
+        }
+      ]
+    }
+  ]
+}

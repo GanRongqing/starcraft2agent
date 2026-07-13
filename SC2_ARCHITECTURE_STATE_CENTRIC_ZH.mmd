@@ -1,0 +1,24 @@
+flowchart TB
+    A["星际争霸 II 环境<br/>StarCraft II + BurnySC2"]
+    B["适配器层<br/>serve_burny_adapter.py<br/>obs / legal_actions / status / apply / reset"]
+    C["主编排器<br/>run_agent_multiturn_bailian.py"]
+    D["持久状态工作区<br/>sc2_state_workspace.py<br/>current_state + step snapshots + journals"]
+    E["控制器层<br/>sc2_controller.py<br/>阶段门控 + 冷却 + attack_push FSM"]
+    F["策略层<br/>sc2_strategy.py<br/>上下文提取 + RAG + 动作重排"]
+    G["层级推理层<br/>sc2_hierarchy.py<br/>opponent_belief + strategy_directive"]
+    H["技能 / MCP 工具层<br/>sc2_skills.py + sc2_mcp_server.py"]
+    I["过渡层（可选）<br/>sc2_transit.py<br/>行军状态机"]
+    J["外部资产<br/>策略语料 + SQLite RAG + reflection memory + StarWM + Policy LLM"]
+
+    A --> B
+    B --> C
+    B --> H
+    C <--> D
+    C --> E
+    E --> F
+    F --> G
+    E -. 可选 .-> I
+    F -. 检索 / 评分 .-> J
+    G -. 指令 / 信念增强 .-> J
+    G --> C
+    I --> C

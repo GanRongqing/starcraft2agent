@@ -1,0 +1,51 @@
+# Virtual environments
+.venv/
+.venv_pysc2/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config (contains local paths)
+.env
+
+# Logs
+*.log
+benchmark_reports/*.log
+
+# Generated reports / visualizations
+benchmark_reports/*.png
+benchmark_reports/*.svg
+
+# Large trace files
+real_eval/*.json
+trace.json
+trace_*.json
+
+# Results
+result.json
+result_*.json
+score_trace_*.csv
+score_trace_*.png
+
+# Workspaces
+workspaces/
+
+# SC2 game data (should NOT be in repo)
+StarCraftII/
+sc2_x64

@@ -1,0 +1,24 @@
+flowchart TB
+    A[Runner / Orchestrator\nrun_agent_multiturn_bailian.py\nrun_local_strategy_eval.py]
+    B[Adapter Layer\nserve_burny_adapter.py\nobs / legal_actions / status / apply / reset]
+    C[Skills Layer\nsc2_skills.py\nsc2_mcp_server.py]
+    D[Strategy Layer\nsc2_strategy.py\ncontext parse + RAG + action rerank]
+    E[Controller Layer\nsc2_controller.py\nphase gate + cooldown + attack_push FSM]
+    F[Hierarchy Layer\nsc2_hierarchy.py\nopponent_belief + strategy_directive]
+    G[Transit Layer\nsc2_transit.py\noptional march state machine]
+    H[Memory / Models\nSQLite RAG + reflection memory + StarWM + policy LLM]
+
+    A --> B
+    B --> C
+    B --> D
+    B --> E
+    D --> E
+    E --> F
+    E -. optional .-> G
+    D -. retrieval/scoring .-> H
+    F -. hierarchy rerank .-> H
+    F --> A
+    G --> A
+
+    I[Main flow:\nobs/status/legal actions\n-> controller gate\n-> strategy/world-model score\n-> hierarchy rerank\n-> apply macro action]
+    A --> I

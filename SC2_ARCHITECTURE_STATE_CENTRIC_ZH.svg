@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1420" viewBox="0 0 1800 1420">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#1f4b99"/>
+    </marker>
+    <style>
+      .title { font: 700 34px "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 16px "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif; fill: #475569; }
+      .section { font: 700 22px "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif; fill: #0f172a; }
+      .box-title { font: 700 18px "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif; fill: #0f172a; }
+      .body { font: 14px "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif; fill: #334155; }
+      .small { font: 12px "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif; fill: #64748b; }
+      .edge { stroke: #1f4b99; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .edge-soft { stroke: #64748b; stroke-width: 2.5; fill: none; marker-end: url(#arrow); stroke-dasharray: 8 6; }
+      .frame { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 2; rx: 18; }
+      .env { fill: #e6fffa; stroke: #0f766e; stroke-width: 2; rx: 16; }
+      .adapter { fill: #dcfce7; stroke: #16a34a; stroke-width: 2; rx: 16; }
+      .runner { fill: #e0f2fe; stroke: #0284c7; stroke-width: 2; rx: 16; }
+      .workspace { fill: #fef3c7; stroke: #d97706; stroke-width: 2; rx: 16; }
+      .controller { fill: #fee2e2; stroke: #dc2626; stroke-width: 2; rx: 16; }
+      .strategy { fill: #ede9fe; stroke: #7c3aed; stroke-width: 2; rx: 16; }
+      .hierarchy { fill: #fae8ff; stroke: #c026d3; stroke-width: 2; rx: 16; }
+      .skills { fill: #dbeafe; stroke: #2563eb; stroke-width: 2; rx: 16; }
+      .transit { fill: #ecfccb; stroke: #65a30d; stroke-width: 2; rx: 16; }
+      .assets { fill: #e2e8f0; stroke: #64748b; stroke-width: 2; rx: 16; }
+      .note { fill: #fff7ed; stroke: #fb923c; stroke-width: 1.5; rx: 12; }
+    </style>
+  </defs>
+
+  <rect x="24" y="24" width="1752" height="1372" class="frame"/>
+  <text x="60" y="76" class="title">SC2 Agent 架构图（状态外部化后的中文版）</text>
+  <text x="60" y="106" class="subtitle">这版采用规则网格布局，所有箭头都对齐到模块中心点或边中点</text>
+
+  <rect x="90" y="150" width="380" height="120" class="env"/>
+  <text x="114" y="184" class="section">1. 环境层</text>
+  <text x="114" y="214" class="box-title">StarCraft II + BurnySC2</text>
+  <text x="114" y="238" class="body">游戏真实状态的唯一来源</text>
+
+  <rect x="560" y="130" width="510" height="160" class="adapter"/>
+  <text x="584" y="164" class="section">2. 适配器层</text>
+  <text x="584" y="194" class="box-title">serve_burny_adapter.py</text>
+  <text x="584" y="218" class="body">把 SC2 运行时包装成宏动作接口</text>
+  <text x="584" y="242" class="body">`/obs` ` /legal_actions` ` /status` ` /apply` ` /reset`</text>
+  <text x="584" y="266" class="small">并生成 derived_signals、recent_events、env score、last_apply_result</text>
+
+  <rect x="1160" y="150" width="370" height="120" class="skills"/>
+  <text x="1184" y="184" class="section">3. 技能 / 工具层</text>
+  <text x="1184" y="214" class="box-title">sc2_skills.py + sc2_mcp_server.py</text>
+  <text x="1184" y="238" class="body">对适配器、检索、World Model 的封装出口</text>
+
+  <rect x="220" y="390" width="430" height="150" class="runner"/>
+  <text x="244" y="424" class="section">4. 主编排器</text>
+  <text x="244" y="454" class="box-title">run_agent_multiturn_bailian.py</text>
+  <text x="244" y="478" class="body">主循环：取观测 -> 刷新信念/指令 -> 选动作 -> 执行 -> 更新状态</text>
+  <text x="244" y="502" class="small">它仍然是控制中枢，但不再独占长期状态</text>
+
+  <rect x="770" y="360" width="540" height="210" class="workspace"/>
+  <text x="794" y="394" class="section">5. 持久状态工作区</text>
+  <text x="794" y="424" class="box-title">sc2_state_workspace.py</text>
+  <text x="794" y="448" class="body">新增的 state-centric 长期状态层</text>
+  <text x="794" y="472" class="body">保存 `current_state.json/.md`、pre/post step snapshots、action journal</text>
+  <text x="794" y="496" class="body">Runner 每步会把最近动作窗口从这里回读</text>
+  <text x="794" y="520" class="small">目标：让“长期任务状态”脱离 prompt 和记忆切片，变成可审计的外部状态</text>
+
+  <rect x="1380" y="390" width="300" height="150" class="assets"/>
+  <text x="1404" y="424" class="section">6. 外部资产</text>
+  <text x="1404" y="454" class="box-title">知识库 + 模型</text>
+  <text x="1404" y="478" class="body">策略语料、SQLite RAG、reflection memory</text>
+  <text x="1404" y="502" class="small">以及 StarWM / Policy LLM</text>
+
+  <rect x="110" y="680" width="320" height="180" class="controller"/>
+  <text x="134" y="714" class="section">7. 控制器层</text>
+  <text x="134" y="744" class="box-title">sc2_controller.py</text>
+  <text x="134" y="768" class="body">硬门控与稳定器</text>
+  <text x="154" y="792" class="body">阶段识别</text>
+  <text x="154" y="814" class="body">冷却时间过滤</text>
+  <text x="154" y="836" class="body">attack_push tactical lock / FSM</text>
+
+  <rect x="520" y="680" width="320" height="180" class="strategy"/>
+  <text x="544" y="714" class="section">8. 策略层</text>
+  <text x="544" y="744" class="box-title">sc2_strategy.py</text>
+  <text x="544" y="768" class="body">观测解析成 context</text>
+  <text x="544" y="790" class="body">本地向量检索 / RAG</text>
+  <text x="544" y="812" class="body">动作族打分与重排</text>
+  <text x="544" y="834" class="small">也负责写入 reflection lessons</text>
+
+  <rect x="930" y="680" width="320" height="180" class="hierarchy"/>
+  <text x="954" y="714" class="section">9. 层级推理层</text>
+  <text x="954" y="744" class="box-title">sc2_hierarchy.py</text>
+  <text x="954" y="768" class="body">维护中程语义状态</text>
+  <text x="974" y="792" class="body">opponent_belief</text>
+  <text x="974" y="814" class="body">strategy_directive</text>
+  <text x="954" y="836" class="small">在策略/世界模型分数上再加一层 rerank bonus</text>
+
+  <rect x="1340" y="680" width="320" height="180" class="transit"/>
+  <text x="1364" y="714" class="section">10. 过渡层（可选）</text>
+  <text x="1364" y="744" class="box-title">sc2_transit.py</text>
+  <text x="1364" y="768" class="body">行军 / 集结 / 到达目标 / 回撤 状态机</text>
+  <text x="1364" y="792" class="body">主要用于强制推进和诊断模式</text>
+  <text x="1364" y="816" class="small">不是默认主链路上的必经层</text>
+
+  <rect x="90" y="950" width="1590" height="360" class="note"/>
+  <text x="114" y="986" class="section">这次改造的真正含义</text>
+  <text x="114" y="1020" class="body">改造前：长期状态主要散落在 Runner 的内存变量里，比如 `history`、`strategy_history`、`opponent_history`、`trace`。</text>
+  <text x="114" y="1048" class="body">改造后：环境真值仍然来自 Adapter，但 Agent 侧的长期任务状态已经外部化到 Workspace，可回读、可审计、可裁剪进入 prompt。</text>
+
+  <text x="114" y="1092" class="box-title">当前主决策流</text>
+  <text x="114" y="1120" class="body">1. Adapter 产出 obs / status / legal_actions</text>
+  <text x="114" y="1146" class="body">2. Runner 把 pre-step 状态写入 Workspace</text>
+  <text x="114" y="1172" class="body">3. Controller 先做硬过滤</text>
+  <text x="114" y="1198" class="body">4. Strategy 做 RAG / 动作打分，Hierarchy 再叠加 directive / belief bonus</text>
+  <text x="114" y="1224" class="body">5. 执行动作后，Runner 再把 post-step 状态与动作日志写回 Workspace</text>
+
+  <text x="114" y="1268" class="box-title">一句话总结</text>
+  <text x="114" y="1296" class="body">现在这套架构仍然是“分层决策架构”，但多轮主路径已经从 context-centric 变成了 state-centric。</text>
+
+  <path d="M470 210 L560 210" class="edge"/>
+  <path d="M1070 210 L1160 210" class="edge"/>
+  <path d="M815 290 L815 360" class="edge"/>
+  <path d="M650 465 L770 465" class="edge"/>
+  <path d="M650 465 L430 465 L430 770" class="edge"/>
+  <path d="M430 770 L520 770" class="edge"/>
+  <path d="M840 770 L930 770" class="edge"/>
+  <path d="M1310 450 L1380 450" class="edge-soft"/>
+  <path d="M840 770 C900 770, 900 450, 1380 450" class="edge-soft"/>
+  <path d="M1250 770 L1340 770" class="edge-soft"/>
+  <path d="M1250 770 C1280 770, 1280 465, 650 465" class="edge"/>
+  <path d="M1500 860 C1500 910, 650 910, 650 465" class="edge"/>
+
+  <text x="503" y="198" class="small">环境状态转接口</text>
+  <text x="1085" y="198" class="small">工具封装出口</text>
+  <text x="836" y="333" class="small">主循环读写</text>
+  <text x="684" y="454" class="small">长期状态外部化</text>
+  <text x="458" y="752" class="small">硬门控</text>
+  <text x="860" y="752" class="small">策略打分</text>
+  <text x="1270" y="752" class="small">中层语义增强</text>
+  <text x="1398" y="754" class="small">可选推进控制</text>
+</svg>

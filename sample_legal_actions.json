@@ -1,0 +1,9 @@
+[
+  "Do nothing for one macro step",
+  "Train 1 SCV at an idle Command Center",
+  "Build 1 Supply Depot near the main base",
+  "Build 1 Barracks near the main base",
+  "Train 1 Marine at an idle Barracks",
+  "Attack the enemy start location with the standing army",
+  "Send 1 SCV to scout the enemy start location"
+]

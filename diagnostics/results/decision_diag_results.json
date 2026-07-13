@@ -1,0 +1,50 @@
+[
+  {
+    "snapshot_id": "home_threat_001",
+    "category": "home_threat",
+    "policy": "mock:conservative_macro",
+    "obs_profile": "runtime",
+    "prompt_profile": "current",
+    "skills_profile": "raw_legal_text",
+    "chosen_action": "Build 1 Supply Depot near the main base",
+    "explanation": "supply risk – building depot",
+    "backend": "mock:conservative_macro",
+    "bucket_correct": false,
+    "good_action_match": false,
+    "legal_hit": true,
+    "noop_misuse": false,
+    "threat_recognition": false
+  },
+  {
+    "snapshot_id": "home_threat_002",
+    "category": "home_threat",
+    "policy": "mock:conservative_macro",
+    "obs_profile": "runtime",
+    "prompt_profile": "current",
+    "skills_profile": "raw_legal_text",
+    "chosen_action": "Build 1 Supply Depot near the main base",
+    "explanation": "supply risk – building depot",
+    "backend": "mock:conservative_macro",
+    "bucket_correct": false,
+    "good_action_match": false,
+    "legal_hit": true,
+    "noop_misuse": false,
+    "threat_recognition": false
+  },
+  {
+    "snapshot_id": "home_threat_003",
+    "category": "home_threat",
+    "policy": "mock:conservative_macro",
+    "obs_profile": "runtime",
+    "prompt_profile": "current",
+    "skills_profile": "raw_legal_text",
+    "chosen_action": "Train 1 SCV at an idle Command Center",
+    "explanation": "idle CC – training SCV to grow economy",
+    "backend": "mock:conservative_macro",
+    "bucket_correct": false,
+    "good_action_match": false,
+    "legal_hit": true,
+    "noop_misuse": false,
+    "threat_recognition": false
+  }
+]

@@ -1,0 +1,23 @@
+[Info]
+Time: 08:50 | Race: Terran | Enemy Race: Zerg | Map: Flat64
+Minerals: 380 (+910/min) | Gas: 128 (+284/min)
+Supply: 54/62 (Army: 18, Workers: 36)
+Alerts: None
+Upgrades: Stimpack
+
+[Queue]
+- Barracks [44] at (29,33): Marine (62%)
+- Factory [608] at (35,41): Hellion (18%)
+
+[My Units]
+> Army:
+- Marine [301] at (44,41) (HP:100%, St:Idle)
+- Marine [302] at (45,41) (HP:100%, St:Idle)
+
+[My Structures]
+- CommandCenter [1] at (24,22) (HP:100%, St:Idle)
+- Barracks [44] at (29,33) (HP:100%, St:Training, AddOn:Techlab [101])
+
+[Visible Hostiles]
+> Enemy Units:
+- Zergling [9001] at (61,45) (HP:100%, St:Moving)

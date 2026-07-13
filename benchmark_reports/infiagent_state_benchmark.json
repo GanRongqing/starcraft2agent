@@ -1,0 +1,201 @@
+{
+  "source_trace": "/root/sc2agent/real_eval/enhanced_local_trace_v3.json",
+  "sample_obs": "/root/sc2agent/sample_obs.txt",
+  "sample_legal_actions": "/root/sc2agent/sample_legal_actions.json",
+  "actual_runner_prompt_before_tokens_est": 1427,
+  "actual_runner_prompt_after_tokens_est": 1240,
+  "actual_runner_prompt_delta_ratio": 0.13104414856341975,
+  "benchmark_rows": [
+    {
+      "history_steps": 10,
+      "full_history_chars": 7278,
+      "state_snapshot_chars": 6785,
+      "full_history_tokens_est": 1954,
+      "state_snapshot_tokens_est": 1656,
+      "token_reduction_ratio": 0.1525076765609007,
+      "attention_proxy_reduction_ratio": 0.2817567617117971,
+      "full_prompt_build_ms": 0.136990612372756,
+      "state_prompt_build_ms": 0.055076558298120894
+    },
+    {
+      "history_steps": 20,
+      "full_history_chars": 11109,
+      "state_snapshot_chars": 6785,
+      "full_history_tokens_est": 3122,
+      "state_snapshot_tokens_est": 1656,
+      "token_reduction_ratio": 0.46957078795643814,
+      "attention_proxy_reduction_ratio": 0.7186448510108461,
+      "full_prompt_build_ms": 0.2569719566963613,
+      "state_prompt_build_ms": 0.058235592829684414
+    },
+    {
+      "history_steps": 50,
+      "full_history_chars": 22486,
+      "state_snapshot_chars": 6743,
+      "full_history_tokens_est": 6608,
+      "state_snapshot_tokens_est": 1648,
+      "token_reduction_ratio": 0.7506053268765134,
+      "attention_proxy_reduction_ratio": 0.9378022970176292,
+      "full_prompt_build_ms": 0.6729995909457406,
+      "state_prompt_build_ms": 0.06437421543523669
+    },
+    {
+      "history_steps": 100,
+      "full_history_chars": 41507,
+      "state_snapshot_chars": 6747,
+      "full_history_tokens_est": 12400,
+      "state_snapshot_tokens_est": 1648,
+      "token_reduction_ratio": 0.8670967741935484,
+      "attention_proxy_reduction_ratio": 0.9823367325702393,
+      "full_prompt_build_ms": 1.4301597606390715,
+      "state_prompt_build_ms": 0.07294334160784881
+    }
+  ],
+  "online_latency_benchmark": {
+    "provider_base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "model": "qwen-plus",
+    "repeats": 1,
+    "rows": [
+      {
+        "label": "full_history_10",
+        "history_steps": 10,
+        "prompt_type": "full_history",
+        "elapsed_ms_mean": 3644.4751019589603,
+        "elapsed_ms_min": 3644.4751019589603,
+        "elapsed_ms_max": 3644.4751019589603,
+        "latency_samples_ms": [
+          3644.4751019589603
+        ],
+        "prompt_tokens_mean": 2193,
+        "completion_tokens_mean": 120,
+        "total_tokens_mean": 2313
+      },
+      {
+        "label": "state_snapshot_10",
+        "history_steps": 10,
+        "prompt_type": "state_snapshot",
+        "elapsed_ms_mean": 2667.0701541006565,
+        "elapsed_ms_min": 2667.0701541006565,
+        "elapsed_ms_max": 2667.0701541006565,
+        "latency_samples_ms": [
+          2667.0701541006565
+        ],
+        "prompt_tokens_mean": 2040,
+        "completion_tokens_mean": 120,
+        "total_tokens_mean": 2160
+      },
+      {
+        "label": "full_history_20",
+        "history_steps": 20,
+        "prompt_type": "full_history",
+        "elapsed_ms_mean": 2771.9547152519226,
+        "elapsed_ms_min": 2771.9547152519226,
+        "elapsed_ms_max": 2771.9547152519226,
+        "latency_samples_ms": [
+          2771.9547152519226
+        ],
+        "prompt_tokens_mean": 3400,
+        "completion_tokens_mean": 120,
+        "total_tokens_mean": 3520
+      },
+      {
+        "label": "state_snapshot_20",
+        "history_steps": 20,
+        "prompt_type": "state_snapshot",
+        "elapsed_ms_mean": 2701.373466756195,
+        "elapsed_ms_min": 2701.373466756195,
+        "elapsed_ms_max": 2701.373466756195,
+        "latency_samples_ms": [
+          2701.373466756195
+        ],
+        "prompt_tokens_mean": 2040,
+        "completion_tokens_mean": 120,
+        "total_tokens_mean": 2160
+      },
+      {
+        "label": "full_history_50",
+        "history_steps": 50,
+        "prompt_type": "full_history",
+        "elapsed_ms_mean": 3059.2977278865874,
+        "elapsed_ms_min": 3059.2977278865874,
+        "elapsed_ms_max": 3059.2977278865874,
+        "latency_samples_ms": [
+          3059.2977278865874
+        ],
+        "prompt_tokens_mean": 6982,
+        "completion_tokens_mean": 120,
+        "total_tokens_mean": 7102
+      },
+      {
+        "label": "state_snapshot_50",
+        "history_steps": 50,
+        "prompt_type": "state_snapshot",
+        "elapsed_ms_mean": 2917.0282930135727,
+        "elapsed_ms_min": 2917.0282930135727,
+        "elapsed_ms_max": 2917.0282930135727,
+        "latency_samples_ms": [
+          2917.0282930135727
+        ],
+        "prompt_tokens_mean": 2028,
+        "completion_tokens_mean": 120,
+        "total_tokens_mean": 2148
+      },
+      {
+        "label": "full_history_100",
+        "history_steps": 100,
+        "prompt_type": "full_history",
+        "elapsed_ms_mean": 3288.3103881031275,
+        "elapsed_ms_min": 3288.3103881031275,
+        "elapsed_ms_max": 3288.3103881031275,
+        "latency_samples_ms": [
+          3288.3103881031275
+        ],
+        "prompt_tokens_mean": 12904,
+        "completion_tokens_mean": 120,
+        "total_tokens_mean": 13024
+      },
+      {
+        "label": "state_snapshot_100",
+        "history_steps": 100,
+        "prompt_type": "state_snapshot",
+        "elapsed_ms_mean": 2752.735411282629,
+        "elapsed_ms_min": 2752.735411282629,
+        "elapsed_ms_max": 2752.735411282629,
+        "latency_samples_ms": [
+          2752.735411282629
+        ],
+        "prompt_tokens_mean": 2031,
+        "completion_tokens_mean": 120,
+        "total_tokens_mean": 2151
+      }
+    ],
+    "paired_summary": [
+      {
+        "history_steps": 10,
+        "full_history_elapsed_ms_mean": 3644.4751019589603,
+        "state_snapshot_elapsed_ms_mean": 2667.0701541006565,
+        "latency_improvement_ratio": 0.26818812600281833
+      },
+      {
+        "history_steps": 20,
+        "full_history_elapsed_ms_mean": 2771.9547152519226,
+        "state_snapshot_elapsed_ms_mean": 2701.373466756195,
+        "latency_improvement_ratio": 0.025462626826972954
+      },
+      {
+        "history_steps": 50,
+        "full_history_elapsed_ms_mean": 3059.2977278865874,
+        "state_snapshot_elapsed_ms_mean": 2917.0282930135727,
+        "latency_improvement_ratio": 0.04650395205938218
+      },
+      {
+        "history_steps": 100,
+        "full_history_elapsed_ms_mean": 3288.3103881031275,
+        "state_snapshot_elapsed_ms_mean": 2752.735411282629,
+        "latency_improvement_ratio": 0.1628723914744091
+      }
+    ]
+  },
+  "online_latency_benchmark_error": "",
+  "note": "The live runner now uses a workspace snapshot first. The actual policy prompt becomes smaller by replacing the raw observation block with the persisted state snapshot while keeping recent history, strategy retrieval, directive, and belief. The second benchmark still estimates the larger gain available when replacing a full-history context-centric prompt with an Infi-style state-centric prompt."
+}

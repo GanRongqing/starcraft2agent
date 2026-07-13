@@ -1,0 +1,311 @@
+[
+  {
+    "id": "defend_before_greed",
+    "category": "safety",
+    "title": "Defend Before Greed",
+    "content": "If the base is under attack or enemy units are near the main, favor defend or immediate army production over new tech or new production structures. Do not spend a macro step on greedy building unless the action removes a supply block instantly.",
+    "tags": ["under_attack", "enemy_near_base", "defend", "marine", "anti-greed"],
+    "metadata": {
+      "trigger": "UnderAttackNow=true or EnemyNearBase=true",
+      "boost_families": ["DEFEND", "TRAIN"],
+      "penalize_families": ["BUILD", "SCOUT", "ATTACK"],
+      "boost": 4.0,
+      "penalty": 3.5
+    }
+  },
+  {
+    "id": "avoid_idle_build_loops",
+    "category": "macro",
+    "title": "Break Repeated Build Loops",
+    "content": "If the last several macro steps were all build actions, break the loop by training army, resuming workers, or scouting. Repeated structure building often starves tempo and causes an agent to fall behind in map presence.",
+    "tags": ["macro", "anti-build-bias", "tempo"],
+    "metadata": {
+      "trigger": "Recent history contains consecutive BUILD actions",
+      "boost_families": ["TRAIN", "SCOUT", "ATTACK"],
+      "penalize_families": ["BUILD"],
+      "boost": 2.5,
+      "penalty": 3.0
+    }
+  },
+  {
+    "id": "respect_supply_timing",
+    "category": "macro",
+    "title": "Build Supply Only When It Matters",
+    "content": "Supply depots are strong only when a supply block is imminent. If supply is comfortable, do not burn macro cycles on extra depots ahead of need. If supply block risk is high, fixing supply should outrank almost every greedy action.",
+    "tags": ["supply", "depot", "macro"],
+    "metadata": {
+      "trigger": "SupplyBlockRisk high or low",
+      "boost_families": ["BUILD"],
+      "penalize_families": ["BUILD"],
+      "boost": 2.0,
+      "penalty": 1.5
+    }
+  },
+  {
+    "id": "marine_now_barracks_later",
+    "category": "production",
+    "title": "Prefer Immediate Marines Over Extra Barracks Under Pressure",
+    "content": "When a Barracks is already ready and the enemy is visible, producing a Marine usually has faster strategic value than starting another Barracks. Add production only after the current cycle is stable and the immediate safety check passes.",
+    "tags": ["marine", "barracks", "pressure", "tempo"],
+    "metadata": {
+      "trigger": "EnemyVisibleTotal>0 and at least one ready Barracks exists",
+      "boost_families": ["TRAIN"],
+      "penalize_families": ["BUILD"],
+      "boost": 3.5,
+      "penalty": 2.5
+    }
+  },
+  {
+    "id": "scout_early_not_late",
+    "category": "information",
+    "title": "Scout Early, Not During Crisis",
+    "content": "Early scouting has real value before the enemy is seen, but a scout should not displace urgent defense or obvious spending actions once contact is made. Use scouting to reduce uncertainty in calm openings, not to ignore immediate danger.",
+    "tags": ["scout", "opening", "information"],
+    "metadata": {
+      "trigger": "Early game with no visible enemy, not under attack",
+      "boost_families": ["SCOUT"],
+      "penalize_families": ["SCOUT"],
+      "boost": 3.5,
+      "penalty": 2.0
+    }
+  },
+  {
+    "id": "convert_lead_into_pressure",
+    "category": "combat",
+    "title": "Convert Army Lead Into Map Pressure",
+    "content": "If the army is ready and the base is safe, use an attack action to convert standing army supply into pressure. Sitting on a healthy idle army while continuing to only build can throw away timing windows.",
+    "tags": ["attack", "pressure", "timing", "army"],
+    "metadata": {
+      "trigger": "ArmyReadyToAttack=true and UnderAttackNow=false",
+      "boost_families": ["ATTACK"],
+      "penalize_families": ["BUILD", "NO_OP"],
+      "boost": 4.5,
+      "penalty": 2.5
+    }
+  },
+  {
+    "id": "workers_until_healthy",
+    "category": "economy",
+    "title": "Keep Worker Count Healthy",
+    "content": "When the worker count is still low and the command center is idle, training SCVs is normally the highest-value safe macro action. This matters most before saturation and before major combat begins.",
+    "tags": ["economy", "workers", "scv"],
+    "metadata": {
+      "trigger": "Workers below midgame target and worker production idle",
+      "boost_families": ["TRAIN"],
+      "penalize_families": ["NO_OP"],
+      "boost": 3.0,
+      "penalty": 1.5
+    }
+  },
+
+  {
+    "id": "tech_to_factory_vs_zerg",
+    "category": "tech",
+    "title": "Factory Tech vs Zerg: Hellion Opening",
+    "content": "Against Zerg, Hellions are the most cost-efficient early-game unit. One Hellion (100 minerals) kills Zerglings in 2 shots with linear AOE. Build Refinery after 2-3 Barracks, then Factory, then produce Hellions. 6 Hellions with Hellbat upgrade can clear 20+ Zerglings. Do not skip Refinery — you need 100 gas for Factory.",
+    "tags": ["tech", "factory", "hellion", "zerg", "build_order"],
+    "metadata": {
+      "trigger": "enemy_race=zerg and barracks_total>=2 and time_seconds>=120",
+      "boost_families": ["BUILD", "TRAIN"],
+      "penalize_families": ["SCOUT"],
+      "boost": 5.0,
+      "penalty": 3.0
+    }
+  },
+  {
+    "id": "hellion_micro_priority",
+    "category": "combat",
+    "title": "Hellion Micro: Prioritize Light Units",
+    "content": "Hellions deal bonus damage to Light units (Zerglings, Marines, SCVs). Always target Hellions at Zergling packs first — 2 shots kill a Zergling, and the linear AOE hits multiple units. Against Roaches, retreat and let Marines tank while Hellions flank. Never attack-move Hellions into Queens alone — they trade poorly against armored targets.",
+    "tags": ["hellion", "micro", "combat", "zerg", "light_units"],
+    "metadata": {
+      "trigger": "hellion_count>=2 and enemy_army_visible>=5",
+      "boost_families": ["ATTACK"],
+      "penalize_families": ["DEFEND"],
+      "boost": 6.0,
+      "penalty": 4.0
+    }
+  },
+  {
+    "id": "gas_timing_early",
+    "category": "economy",
+    "title": "Early Gas Timing: Refinery at 14-16 Supply",
+    "content": "For Factory/Hellion openings, take your first Refinery when you have 14-16 SCVs. This gives enough mineral income to continue SCV production while accumulating 100 gas for Factory. Do not take gas before 12 SCVs — you need minerals for Barracks and Supply Depot first. Optimal: 1st Refinery at ~2:00, Factory at ~3:00 when gas reaches 100.",
+    "tags": ["gas", "refinery", "timing", "economy", "build_order"],
+    "metadata": {
+      "trigger": "workers>=14 and workers<=20 and refinery_count==0 and time_seconds<=180",
+      "boost_families": ["BUILD"],
+      "penalize_families": ["NO_OP", "SCOUT"],
+      "boost": 7.0,
+      "penalty": 4.0
+    }
+  },
+  {
+    "id": "expand_after_factory",
+    "category": "economy",
+    "title": "Expand After Factory Tech",
+    "content": "After securing Factory tech and a small Hellion force (4-6 Hellions), take your natural expansion. Hellions provide map control and can defend the expansion from Zergling runbys. Do not expand before Factory — you need the Hellion defense to hold the natural against early Zergling pressure.",
+    "tags": ["expand", "factory", "timing", "economy"],
+    "metadata": {
+      "trigger": "factory_total>=1 and hellion_count>=4 and townhalls==1 and minerals>=400",
+      "boost_families": ["EXPAND"],
+      "penalize_families": ["NO_OP"],
+      "boost": 8.0,
+      "penalty": 5.0
+    }
+  },
+  {
+    "id": "zerg_scout_response",
+    "category": "scouting",
+    "title": "Scout Response: Zerg Opening",
+    "content": "Scout Zerg at 1:30-2:00. Key signals: (1) Early Spawning Pool = early Zergling pressure → build Bunker at natural; (2) Fast Hatchery first = economic opening → you can greed with 3rd Barracks before Factory; (3) Early Roach Warren = Roach push incoming → prioritize Marauders over Hellions. If you see no gas at Zerg natural by 3:00, expect mass Zergling all-in and rush Hellions.",
+    "tags": ["scout", "zerg", "response", "information"],
+    "metadata": {
+      "trigger": "enemy_race=zerg and time_seconds<=180 and enemy_visible_total<=2",
+      "boost_families": ["SCOUT"],
+      "penalize_families": ["ATTACK", "NO_OP"],
+      "boost": 4.0,
+      "penalty": 2.0
+    }
+  },
+  {
+    "id": "supply_depot_wall",
+    "category": "defense",
+    "title": "Wall Off With Supply Depots",
+    "content": "Against Zerg, build Supply Depots at the natural ramp to create a wall. This prevents Zergling runbys into your mineral line. Leave a 1-hex gap and fill it with a Hellion or Marine on hold position. Build the first Supply Depot as part of the wall at 14 supply, second at 21 supply, completing the wall before the first Zerglings arrive at ~2:30.",
+    "tags": ["wall", "supply_depot", "defense", "zerg"],
+    "metadata": {
+      "trigger": "enemy_race=zerg and supply_depots<=2 and time_seconds<=150",
+      "boost_families": ["BUILD"],
+      "penalize_families": ["TRAIN", "SCOUT"],
+      "boost": 4.5,
+      "penalty": 2.0
+    }
+  },
+  {
+    "id": "factory_reactor_swap",
+    "category": "tech",
+    "title": "Reactor Swap for Double Hellion Production",
+    "content": "After Factory completes, build a Reactor on the Factory (50 gas, requires Factory) to produce 2 Hellions simultaneously. Or: build Reactor on Barracks, then swap Factory onto the Reactor. This doubles Hellion output without building a second Factory. Optimal timing: Reactor starts at ~3:30, first double-Hellion cycle at ~4:30.",
+    "tags": ["factory", "reactor", "tech", "production"],
+    "metadata": {
+      "trigger": "factory_total>=1 and time_seconds>=200 and minerals>=50 and vespene>=50",
+      "boost_families": ["TRAIN", "BUILD"],
+      "penalize_families": ["ATTACK", "SCOUT"],
+      "boost": 5.0,
+      "penalty": 3.0
+    }
+  },
+  {
+    "id": "when_to_push_hellions",
+    "category": "combat",
+    "title": "Hellion Push Timing: 6 Hellions at 5:00",
+    "content": "The classic Hellion timing push hits at ~5:00 with 6 Hellions. At this timing, Zerg typically has 1 Queen and ~12-16 Zerglings. 6 Hellions (60 DPS vs light, AOE) can clear all Zerglings in ~3 volleys and then attack drones at the natural. If Zerg has Roaches, retreat and transition to Marauders or Siege Tanks. The window closes at ~6:00 when Zerg Lair tech completes (Hydralisks counter Hellions).",
+    "tags": ["timing", "attack", "hellion", "push", "zerg"],
+    "metadata": {
+      "trigger": "hellion_count>=6 and time_seconds>=280 and time_seconds<=360 and army_ready_to_attack=true",
+      "boost_families": ["ATTACK"],
+      "penalize_families": ["BUILD", "NO_OP", "DEFEND"],
+      "boost": 10.0,
+      "penalty": 8.0
+    }
+  },
+  {
+    "id": "zergling_counter_hellion",
+    "category": "unit_counter",
+    "title": "Unit Counter: Hellion > Zergling",
+    "content": "Hellions deal 18 (+12 vs Light) damage with linear AOE — one shot kills a Zergling. 4 Hellions can defeat 20+ Zerglings with proper kiting. When facing mass Zergling, prioritize Hellion production from Factory, kite backwards between shots, and use chokes to maximize AOE hits. Add Hellbat upgrade (Armory + 100/100) for even stronger AOE. Hellion/Hellbat is the #1 Zergling counter in Terran arsenal.",
+    "tags": ["counter", "zergling", "hellion", "combat"],
+    "metadata": {
+      "trigger": "enemy_army_visible>=8 and hellion_count>=2",
+      "boost_families": ["ATTACK"],
+      "penalize_families": ["DEFEND", "BUILD"],
+      "boost": 8.0,
+      "penalty": 5.0
+    }
+  },
+  {
+    "id": "roach_counter_marauder",
+    "category": "unit_counter",
+    "title": "Unit Counter: Marauder > Roach",
+    "content": "Roaches are Armored units — Marauders deal 20 (+20 vs Armored) damage per shot, killing Roaches in 4 hits. When Zerg transitions to Roaches, add Tech Lab to Barracks and produce Marauders. A 50/50 Marine/Marauder mix beats pure Roach. Marauders also have Concussive Shells upgrade (50/50) which slows Roaches, enabling easy kiting.",
+    "tags": ["counter", "roach", "marauder", "combat"],
+    "metadata": {
+      "trigger": "enemy_visible_roach=true or killed_by_roach=true",
+      "boost_families": ["TRAIN"],
+      "penalize_families": ["SCOUT"],
+      "boost": 7.0,
+      "penalty": 3.0
+    }
+  },
+  {
+    "id": "starport_medivac_timing",
+    "category": "tech",
+    "title": "Starport + Medivac After Factory",
+    "content": "After Factory and 4-6 Hellions for map control, transition to Starport for Medivacs. Medivacs heal bio units (Marines, Marauders) at 9 HP/sec, dramatically improving survivability. Build Starport at ~5:30 (150/100), Reactor on Starport for double Medivac production. First Medivac drop at ~6:30 with 8 Marines can kill a Hatchery if Zerg has no Spore Crawlers. This is the standard Terran bio opening used by professional players.",
+    "tags": ["starport", "medivac", "tech", "timing", "professional"],
+    "metadata": {
+      "trigger": "factory_total>=1 and time_seconds>=300 and minerals>=150 and vespene>=100",
+      "boost_families": ["BUILD", "TRAIN"],
+      "penalize_families": ["ATTACK"],
+      "boost": 6.0,
+      "penalty": 3.0
+    }
+  },
+  {
+    "id": "worker_saturation_targets",
+    "category": "economy",
+    "title": "SCV Saturation Targets",
+    "content": "Optimal SCV counts: 16 on minerals (2 per patch) + 3 on each gas = 22 SCVs per base for full saturation. 1-base all-in: stop at 22 SCVs, spend all minerals on army. 2-base macro: 44-50 SCVs. 3-base: 66-75 SCVs. Do not exceed 80 SCVs — each additional SCV beyond 80 has zero marginal mining benefit and consumes supply that could be army. Scout enemy worker count to gauge their economic commitment.",
+    "tags": ["economy", "workers", "scv", "saturation", "professional"],
+    "metadata": {
+      "trigger": "workers>=22 and townhalls==1 or workers>=44 and townhalls==2",
+      "boost_families": ["ATTACK", "TRAIN"],
+      "penalize_families": ["TRAIN_SCV"],
+      "boost": 5.0,
+      "penalty": 6.0
+    }
+  },
+  {
+    "id": "terran_build_order_standard",
+    "category": "build_order",
+    "title": "Standard Terran Opening Build Order (vs Zerg)",
+    "content": "Professional Terran vs Zerg standard opening: 14 Supply Depot (wall) → 16 Barracks → 16 Refinery → @100% Barracks: Orbital Command + Marine + Reactor → 20 Supply Depot (complete wall) → @100 gas: Factory → @100% Factory: Hellion + Starport → @100% Starport: Medivac + swap Factory onto Reactor → Push at 5:00 with 6 Marines + 1 Medivac + 2 Hellions. This is the most common Terran build order in professional play, used by Maru, TY, and Cure.",
+    "tags": ["build_order", "professional", "timing", "terran", "standard"],
+    "metadata": {
+      "trigger": "time_seconds<=60 and marine_count==0 and barracks_total==0",
+      "boost_families": ["BUILD", "TRAIN"],
+      "penalize_families": ["SCOUT", "ATTACK", "NO_OP"],
+      "boost": 8.0,
+      "penalty": 6.0
+    }
+  },
+  {
+    "id": "orbital_command_timing",
+    "category": "tech",
+    "title": "Orbital Command Upgrade Timing",
+    "content": "Upgrade Command Center to Orbital Command immediately at 15 supply (100 minerals, requires Barracks). Orbital Command provides MULEs (270 minerals per MULE over 64 seconds) and Scanner Sweep (reveal area for 12 seconds). MULE is the most cost-efficient Terran macro tool — each MULE is worth ~4 SCVs of mining. Never delay Orbital Command — it pays for itself in 2 minutes.",
+    "tags": ["orbital", "command", "mule", "economy", "professional"],
+    "metadata": {
+      "trigger": "townhalls==1 and minerals>=150 and barracks_total>=1 and orbital_command==false and time_seconds<=180",
+      "boost_families": ["TRAIN"],
+      "penalize_families": ["BUILD", "SCOUT"],
+      "boost": 9.0,
+      "penalty": 7.0
+    }
+  },
+  {
+    "id": "siege_tank_vs_roach_hydra",
+    "category": "unit_counter",
+    "title": "Siege Tank Counter to Roach/Hydra",
+    "content": "When Zerg masses Roaches or Hydralisks, add a Tech Lab to Factory and produce Siege Tanks. Siege Tanks in Siege Mode deal 70 (+35 vs Armored) splash damage at range 13 — one volley kills 5+ Roaches. Position tanks behind a Marine/Hellion buffer. Siege Tanks are the hard counter to Roach/Hydra compositions. Key timing: first Siege Tank at ~7:00, Siege Mode upgrade at Factory Tech Lab (100/100).",
+    "tags": ["siege_tank", "counter", "roach", "hydra", "tech"],
+    "metadata": {
+      "trigger": "enemy_army_visible>=15 and factory_total>=1 and time_seconds>=400",
+      "boost_families": ["TRAIN"],
+      "penalize_families": ["SCOUT"],
+      "boost": 7.0,
+      "penalty": 3.0
+    }
+  }
+]
